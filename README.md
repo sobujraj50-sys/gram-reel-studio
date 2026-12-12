@@ -4,6 +4,8 @@
 
 **অ্যাপ:** https://sobujraj50-sys.github.io/gram-reel-studio/
 
+**ব্যবহারের টিউটোরিয়াল:** https://claude.ai/artifact/WSookXEoNW6CTvUEqQ57Kx
+
 ## স্থায়ী ডেটা — এই repo-তেই
 | ফাইল | কী থাকে |
 |---|---|
