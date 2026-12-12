@@ -1,0 +1,277 @@
+[
+ {
+  "season": "শীত",
+  "title": "ভাপা পিঠার পাহারা",
+  "titleEn": "Guarding the Bhapa Pitha",
+  "chars": [
+   "c04",
+   "c02"
+  ],
+  "beats": [
+   "Pitha Nani lifts the lid of a clay pot on a mud stove, fresh white bhapa pitha inside",
+   "Kajol peeks from behind a bamboo fence, eyes fixed on the pitha tray",
+   "Nani turns away; Kajol tiptoes closer and slowly reaches for one pitha",
+   "without looking, Nani gently taps his hand with a wooden spoon; Kajol freezes with a guilty grin"
+  ],
+  "d": [
+   "",
+   "কাজল: একটা… শুধু একটা!",
+   "",
+   "নানি: আগে হাত ধুয়ে আয়!"
+  ]
+ },
+ {
+  "season": "শীত",
+  "title": "কুয়াশায় ভ্যান",
+  "titleEn": "The Van in the Fog",
+  "chars": [
+   "c08",
+   "c01"
+  ],
+  "beats": [
+   "Rofiq pedals his rickshaw van slowly through thick fog, ringing his brass bell",
+   "Gamchha Kaka stands at the roadside waving his bamboo stick to stop the van",
+   "the van rolls right past him; Kaka stares in disbelief",
+   "the van slowly reverses back; Rofiq grins sheepishly and offers Kaka his hand"
+  ],
+  "d": [
+   "",
+   "কাকা: এই রফিক! থাম!",
+   "",
+   "রফিক: কুয়াশায় তো চিনিই নাই কাকা!"
+  ]
+ },
+ {
+  "season": "শীত",
+  "title": "টং দোকানের আড্ডা",
+  "titleEn": "Tea-stall Gossip",
+  "chars": [
+   "c05",
+   "c07",
+   "c01"
+  ],
+  "beats": [
+   "Kaka and Master Sir sit side by side on a wooden bench at the tea stall",
+   "Tea-stall Chacha hands each a glass of tea; they hold the glasses at chest level",
+   "Master Sir starts a long serious lecture, gesturing with his umbrella; Kaka yawns",
+   "Kaka has fallen asleep leaning on Master Sir's shoulder; Chacha laughs silently"
+  ],
+  "d": [
+   "",
+   "",
+   "স্যার: বুঝলে, জীবনে নিয়ম…",
+   "চাচা: (চুপি চুপি হাসি)"
+  ]
+ },
+ {
+  "season": "শীত",
+  "title": "খেজুর রস চোর",
+  "titleEn": "The Juice Thief",
+  "chars": [
+   "c19",
+   "c01"
+  ],
+  "beats": [
+   "early foggy morning, a clay pot hangs on a date palm tree collecting juice",
+   "the Fish-thief Cat climbs the bamboo fence eyeing the pot",
+   "Kaka arrives with his stick; the cat freezes mid-climb",
+   "the cat drops down and runs off; Kaka shakes his stick and laughs"
+  ],
+  "d": [
+   "",
+   "",
+   "কাকা: অ্যাই! কে রে?",
+   "বিড়াল: ম্যাও… আমি কিছু করি নাই!"
+  ]
+ },
+ {
+  "season": "বর্ষা",
+  "title": "কলাপাতার ছাতা",
+  "titleEn": "The Banana-leaf Umbrella",
+  "chars": [
+   "c02",
+   "c03"
+  ],
+  "beats": [
+   "Kajol and Shapla walk on a muddy village path as sudden rain starts",
+   "Kajol pulls a big banana leaf from a tree and holds it over his head proudly",
+   "the leaf only covers him; Shapla stands in the rain with folded arms",
+   "Kajol shifts the leaf to cover both of them; they walk on laughing together"
+  ],
+  "d": [
+   "",
+   "কাজল: দেখ আমার ছাতা!",
+   "শাপলা: আর আমি?",
+   ""
+  ]
+ },
+ {
+  "season": "বর্ষা",
+  "title": "নদী পার",
+  "titleEn": "Crossing the River",
+  "chars": [
+   "c06",
+   "c13"
+  ],
+  "beats": [
+   "Postman Dadu stands at a misty river ghat clutching his mail bag",
+   "Majhi Mama steadies his wooden dingi boat and waves him aboard",
+   "the boat wobbles; Dadu hugs his mail bag tightly with wide eyes",
+   "they reach the other bank; Dadu steps off and bows thankfully"
+  ],
+  "d": [
+   "দাদু: চিঠি আছে গো, ওপারে যাব!",
+   "মাঝি: ধীরে উঠেন।",
+   "",
+   "দাদু: আল্লাহ বাঁচাইছে!"
+  ]
+ },
+ {
+  "season": "সারা বছর",
+  "title": "জিলাপি চুরি",
+  "titleEn": "The Jilapi Heist",
+  "chars": [
+   "c11",
+   "c19"
+  ],
+  "beats": [
+   "Jilapi Mama proudly lifts a long golden jilapi spiral at his market stall",
+   "the Fish-thief Cat sneaks behind the stall, eyes on the jilapi",
+   "the cat snatches the jilapi and runs; Mama turns around in shock",
+   "at a distance the cat takes one bite and makes a funny face, too sweet"
+  ],
+  "d": [
+   "মামা: এমন জিলাপি দেশে নাই!",
+   "",
+   "মামা: অ্যাই! আমার জিলাপি!",
+   ""
+  ]
+ },
+ {
+  "season": "সারা বছর",
+  "title": "হাঁসের প্যারেড",
+  "titleEn": "The Duck Parade",
+  "chars": [
+   "c18",
+   "c15"
+  ],
+  "beats": [
+   "the Duck Captain blows his whistle at the pond bank",
+   "a line of white ducks forms behind him and starts marching",
+   "little Tuntuni quietly joins the end of the line, waddling like a duck",
+   "the Duck Captain turns, sees her, and salutes her with his wing"
+  ],
+  "d": [
+   "",
+   "",
+   "টুনটুনি: আমিও যাব!",
+   ""
+  ]
+ },
+ {
+  "season": "সারা বছর",
+  "title": "জেদি পাঁঠা",
+  "titleEn": "The Stubborn Goat",
+  "chars": [
+   "c16",
+   "c02"
+  ],
+  "beats": [
+   "Kajol pulls Patha Bhai by a rope; the goat does not move at all",
+   "Kajol pulls harder, leaning back; the goat calmly chews",
+   "Kajol holds up a fresh jackfruit leaf in front of the goat",
+   "the goat happily trots after the leaf; Kajol runs ahead laughing"
+  ],
+  "d": [
+   "কাজল: চল না রে!",
+   "",
+   "",
+   ""
+  ]
+ },
+ {
+  "season": "সারা বছর",
+  "title": "ময়নার নকল",
+  "titleEn": "The Copycat Myna",
+  "chars": [
+   "c17",
+   "c01"
+  ],
+  "beats": [
+   "Kaka laughs his trademark laugh in his courtyard",
+   "from the bamboo fence, Moyna copies the exact same laugh",
+   "Kaka looks around confused, searching for who is laughing",
+   "he spots Moyna; both stare at each other, then laugh together"
+  ],
+  "d": [
+   "কাকা: হে হে…",
+   "ময়না: হে হে…",
+   "কাকা: কে রে?",
+   ""
+  ]
+ },
+ {
+  "season": "সারা বছর",
+  "title": "হারানো ঘুড়ি",
+  "titleEn": "The Stuck Kite",
+  "chars": [
+   "c15",
+   "c01"
+  ],
+  "beats": [
+   "Tuntuni's colourful kite is stuck high on a tree branch; she looks sad",
+   "Kaka tries to reach it with his bamboo stick, standing on tiptoe",
+   "he jumps once; his gamchha knot wobbles",
+   "the kite gently falls and lands on top of his gamchha knot; Tuntuni claps"
+  ],
+  "d": [
+   "টুনটুনি: আমার ঘুড়ি!",
+   "",
+   "",
+   "টুনটুনি: কাকা জিতছে!"
+  ]
+ },
+ {
+  "season": "উৎসব",
+  "title": "বৈশাখী মেলা",
+  "titleEn": "The Boishakh Fair",
+  "chars": [
+   "c01",
+   "c02",
+   "c03"
+  ],
+  "beats": [
+   "Kaka, Kajol and Shapla walk into a colourful village fair with paper flags",
+   "Kajol spots a stall of clay toys and pulls Kaka by the hand",
+   "Shapla picks a small clay horse and shows it happily",
+   "all three walk away smiling, each holding a small clay toy"
+  ],
+  "d": [
+   "",
+   "কাজল: কাকা, ঐদিকে!",
+   "শাপলা: দেখো কী সুন্দর!",
+   ""
+  ]
+ },
+ {
+  "season": "উৎসব",
+  "title": "ঈদের নতুন জামা",
+  "titleEn": "New Clothes for Eid",
+  "chars": [
+   "c12",
+   "c15"
+  ],
+  "beats": [
+   "Weaver Ruma unfolds a bright new small frock at her loom",
+   "Tuntuni's eyes go wide; she bounces with excitement",
+   "Ruma holds the frock up against Tuntuni to check the size",
+   "Tuntuni twirls happily; Ruma smiles warmly"
+  ],
+  "d": [
+   "",
+   "টুনটুনি: আমার জন্য?",
+   "",
+   ""
+  ]
+ }
+]

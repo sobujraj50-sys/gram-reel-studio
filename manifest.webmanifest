@@ -1,7 +1,7 @@
 {
   "name": "গ্রাম রিল স্টুডিও",
   "short_name": "রিল স্টুডিও",
-  "description": "গামছা কাকার গ্রাম — ক্যারেক্টার লক, Flow prompt, পর্ব আর ক্যাপশন",
+  "description": "গামছা কাকার গ্রাম — Facebook রিলের প্রোডাকশন স্টুডিও",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

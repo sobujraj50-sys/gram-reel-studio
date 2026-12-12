@@ -1,0 +1,209 @@
+{
+ "series": "গামছা কাকার গ্রাম",
+ "seriesEn": "Gamchha Kaka's Village",
+ "rules": [
+  {
+   "id": "r1",
+   "bn": "ভাঁড়/জিনিসের আকার বদলাবে না",
+   "en": "Every handheld object keeps the exact same size and shape in every frame.",
+   "on": true
+  },
+  {
+   "id": "r2",
+   "bn": "জিনিস মুখের কাছে যাবে না",
+   "en": "Handheld objects stay at chest level and never touch or pass through the face or moustache.",
+   "on": true
+  },
+  {
+   "id": "r3",
+   "bn": "হাতে ৫ আঙুল, জিনিসে মিশবে না",
+   "en": "Hands always have exactly five fingers, never merging with objects.",
+   "on": true
+  },
+  {
+   "id": "r4",
+   "bn": "পায়ের আঙুল, টুল, লাঠি স্থির",
+   "en": "Bare feet keep five separate toes; stool legs and walking stick stay in place.",
+   "on": true
+  },
+  {
+   "id": "r5",
+   "bn": "পেছনের দৃশ্য কাঁপবে না",
+   "en": "Background stays completely static, no flicker or shimmering.",
+   "on": true
+  },
+  {
+   "id": "r6",
+   "bn": "দাঁত-চোখ বদলাবে না",
+   "en": "Teeth, eyes and face stay identical to the reference; eyes never cross.",
+   "on": true
+  },
+  {
+   "id": "r7",
+   "bn": "পানীয়তে ধোঁয়া/ভাপ নয়",
+   "en": "No steam or smoke from any drink or cup (cold date-palm juice).",
+   "on": false
+  },
+  {
+   "id": "r8",
+   "bn": "তরল সঠিক জায়গায় পড়বে, হাঁড়ি অক্ষত",
+   "en": "Liquid falls straight into the opening of the container; the pot is intact, no leaks.",
+   "on": false
+  },
+  {
+   "id": "r9",
+   "bn": "কথা বলবে না (ভয়েস পরে CapCut-এ)",
+   "en": "Characters do not speak; mouths stay mostly closed (voice added later).",
+   "on": true
+  }
+ ],
+ "eps": [
+  {
+   "id": "e1",
+   "no": 1,
+   "title": "কুয়াশায় হারানো বাড়ি",
+   "titleEn": "The House Lost in the Fog",
+   "chars": [
+    "c01"
+   ],
+   "status": 4,
+   "date": "2026-12-12",
+   "img": "img/ep01.jpg",
+   "gen": {
+    "img": 1,
+    "vid": 0,
+    "rej": 0
+   },
+   "notes": "",
+   "qc": [],
+   "clips": [
+    {
+     "a": "Gamchha Kaka walks slowly through thick fog on a village path",
+     "d": "",
+     "p": ""
+    },
+    {
+     "a": "he stops, scratches his head, looks left and right, confused",
+     "d": "কাকা: আরে! আমার বাড়িটা গেল কই?",
+     "p": ""
+    },
+    {
+     "a": "he squints into the fog in front of him; behind him his own tin-roof house slowly appears through the fog",
+     "d": "",
+     "p": ""
+    },
+    {
+     "a": "fog clears, he turns around and sees his house right behind him, embarrassed laugh",
+     "d": "কাকা: হে হে… বাড়ি তো পেছনেই ছিল!",
+     "p": ""
+    }
+   ],
+   "cap": {
+    "hook": "শীতের কুয়াশায় গামছা কাকা নিজের বাড়িই খুঁজে পাচ্ছেন না!\nঅথচ বাড়ি ঠিক পেছনেই... কাকাকে কে বলে দেবে?",
+    "q": "কুয়াশায় পথ হারানোর অভিজ্ঞতা আছে কার কার? কমেন্টে জানান",
+    "tags": "#গামছাকাকা #গ্রামবাংলা #শীতেরকুয়াশা #বাংলাদেশ",
+    "hookEn": "Gamchha Kaka can't find his own house in the winter fog!\nIt's right behind him... who's going to tell him?",
+    "qEn": "Ever got lost in thick fog? Tell us in the comments 👇",
+    "tagsEn": "#GamchhaKaka #BangladeshVillage #WinterFog #AnimatedShorts"
+   }
+  },
+  {
+   "id": "e2",
+   "no": 2,
+   "title": "খেজুর রসের সকাল",
+   "titleEn": "A Morning of Date-Palm Juice",
+   "chars": [
+    "c01"
+   ],
+   "status": 1,
+   "date": "",
+   "img": "img/ep-ros.jpg",
+   "gen": {
+    "img": 3,
+    "vid": 1,
+    "rej": 2
+   },
+   "notes": "প্রথম ভিডিও ADAPT: ভাঁড়ে ধোঁয়া, রসের ধারা ভুল, ভাঁড়ের আকার বদল। সংশোধিত first frame PASS।",
+   "qc": [],
+   "clips": [
+    {
+     "a": "sweet date-palm juice drips straight into the opening of an intact clay pot hanging on the date palm tree, Kaka watches eagerly",
+     "d": "",
+     "p": ""
+    },
+    {
+     "a": "Kaka sits on a small wooden stool holding a clay cup with both hands at chest level, cold juice, no steam",
+     "d": "",
+     "p": ""
+    },
+    {
+     "a": "he takes one small careful sip, the cup stays the same size, eyes widen with delighted surprise",
+     "d": "কাকা: আহা! কী মিষ্টি!",
+     "p": ""
+    },
+    {
+     "a": "a single drop of juice stays on his big moustache, he licks it off with a cheeky satisfied grin",
+     "d": "",
+     "p": ""
+    }
+   ],
+   "cap": {
+    "hook": "শীতের সকালে গাছ থেকে নামানো ঠান্ডা খেজুর রস…\nগামছা কাকার এক চুমুকেই মুখে হাসি!",
+    "q": "শেষ কবে টাটকা খেজুর রস খেয়েছেন? কমেন্টে জানান",
+    "tags": "#গামছাকাকা #খেজুররস #শীতেরসকাল #গ্রামবাংলা",
+    "hookEn": "Fresh, ice-cold date-palm juice on a winter morning…\nOne sip and Gamchha Kaka is in heaven!",
+    "qEn": "Have you ever tasted fresh date-palm juice? 👇",
+    "tagsEn": "#GamchhaKaka #DatePalmJuice #Bangladesh #AnimatedShorts"
+   }
+  },
+  {
+   "id": "e3",
+   "no": 3,
+   "title": "এক টুকরো রোদ",
+   "titleEn": "A Patch of Sunshine",
+   "chars": [
+    "c01"
+   ],
+   "status": 1,
+   "date": "",
+   "img": "img/ep-rod.jpg",
+   "gen": {
+    "img": 1,
+    "vid": 0,
+    "rej": 0
+   },
+   "notes": "",
+   "qc": [],
+   "clips": [
+    {
+     "a": "foggy dawn, Kaka sits on a stool shivering with arms crossed; a small patch of golden sunlight lies on the ground beside him",
+     "d": "",
+     "p": ""
+    },
+    {
+     "a": "he drags his stool toward the sunlight patch, but the sunlight slides away",
+     "d": "কাকা: এই রোদ! দাঁড়া!",
+     "p": ""
+    },
+    {
+     "a": "he moves the stool again, now the sunlight lands only on his bare feet, he wiggles his toes happily",
+     "d": "",
+     "p": ""
+    },
+    {
+     "a": "the fog lifts and full warm sunlight pours over him, he closes his eyes with a blissful smile",
+     "d": "কাকা: আহ্… শান্তি!",
+     "p": ""
+    }
+   ],
+   "cap": {
+    "hook": "শীতে কাঁপছেন গামছা কাকা…\nএক টুকরো রোদ ধরতে গিয়ে কী কাণ্ড!",
+    "q": "শীতের সকালে রোদ পোহানো কার কার প্রিয়? কমেন্টে জানান",
+    "tags": "#গামছাকাকা #শীতেররোদ #গ্রামবাংলা #বাংলাদেশ",
+    "hookEn": "Gamchha Kaka is freezing…\nand the one patch of sunshine keeps running away!",
+    "qEn": "Who else loves soaking up the winter sun? 👇",
+    "tagsEn": "#GamchhaKaka #WinterSun #Bangladesh #AnimatedShorts"
+   }
+  }
+ ]
+}
