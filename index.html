@@ -52,6 +52,7 @@ nav a[aria-current]{background:var(--bg);color:var(--ink)}
     <a href="#library">ক্যারেক্টার</a>
     <a href="#builder">দৃশ্য বানাও</a>
     <a href="#episodes">পর্ব</a>
+    <a href="#storyboard">স্টোরিবোর্ড</a>
     <a href="#schedule">সূচি</a>
     <a href="#ideas">আইডিয়া</a>
     <a href="#caption">ক্যাপশন</a>
@@ -210,6 +211,110 @@ dialog::backdrop{background:rgba(5,20,18,.6)}
 </section>
 
 <style>
+.sbg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.sbg{grid-template-columns:1fr}}
+.sbs{margin-top:22px}
+.sbs>h3{font-size:22px;margin-bottom:4px}
+.step{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-size:16px;margin-inline-end:8px;vertical-align:2px}
+.pnls{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:10px}
+.pnl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.pnl.cut{border-inline-start:6px solid var(--mustard)}
+.pnl h4{display:flex;justify-content:space-between;align-items:center;font-size:16px;gap:6px}
+.pnl h4 span{color:var(--red)}
+.pnl textarea{font-size:14px}
+.pnl select{padding:8px;font-size:14px}
+.pnl label{font-size:14px;margin:8px 0 2px}
+.cutl{display:flex!important;gap:8px;align-items:center;font-weight:500!important}
+.cutl input{width:20px;height:20px}
+.pack{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+.pack h4{font-size:19px;margin-bottom:6px}
+.pr{margin-top:10px}
+.pr textarea{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);min-height:120px}
+.pr .row{margin-top:6px}
+.note{background:var(--field);border-radius:12px;padding:10px 14px;margin-top:10px;font-size:15px}
+.cv{max-width:100%;border:1px solid var(--line);border-radius:10px;background:#efe6d2;display:block;margin-top:10px}
+.cuts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.cuts figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center}
+.cuts img{width:100%;border-radius:8px;display:block}
+.cuts figcaption{font-size:13px;margin:4px 0}
+</style>
+<section data-view="storyboard">
+  <div class="head">
+    <div><h2>স্টোরিবোর্ড ও ফ্রেম প্যাক</h2><p>গল্প → ৪–১০ প্যানেল → এক ছবির স্টোরিবোর্ড → প্রতি ক্লিপে শুরুর ছবি, শেষের ছবি আর ভিডিও prompt।</p></div>
+    <div class="row" style="margin:0"><select id="sbEp" style="width:auto" aria-label="পর্ব"></select><button class="btn y" id="sbNew">+ নতুন পর্ব</button></div>
+  </div>
+
+  <div class="sbs"><h3><span class="step">১</span>গল্প থেকে প্যানেল</h3>
+    <div class="sbg">
+      <div class="card"><h3 style="font-size:18px">ফর্ম দিয়ে (দ্রুত)</h3>
+        <label>কে কে আছে? (পর্বের ক্যারেক্টার)</label><div class="row" style="margin-top:0" id="fChars"></div>
+        <label for="fProb">কী গোলমাল হলো?</label><textarea id="fProb" rows="2" placeholder="যেমন: শীতে কাঁপছেন, পাশে এক টুকরো রোদ"></textarea>
+        <label for="fTry">ক্যারেক্টার কী চেষ্টা করল?</label><textarea id="fTry" rows="2" placeholder="যেমন: টুল টেনে রোদের দিকে যান, রোদ সরে যায়"></textarea>
+        <label for="fTwist">শেষে কী মজার মোড়?</label><textarea id="fTwist" rows="2" placeholder="যেমন: কুয়াশা সরে পুরো রোদ গায়ে পড়ে, চোখ বুজে তৃপ্তির হাসি"></textarea>
+        <label for="fN">প্যানেল সংখ্যা</label><select id="fN"><option>4</option><option selected>6</option><option>8</option><option>10</option></select>
+        <div class="row"><button class="btn" id="fMake">প্যানেল সাজাও</button></div>
+        <p class="muted">জায়গা, আলো আর শব্দ নিচের ধাপ ২-এ বাছুন। ফর্মে বাংলা লিখলেও চলবে; ইংরেজি "দৃশ্য" ঘর ফাঁকা থাকলে বাংলাটাই prompt-এ যাবে।</p>
+      </div>
+      <div class="card"><h3 style="font-size:18px">Gemini দিয়ে (পুরো গল্প থেকে)</h3>
+        <label for="gStory">আপনার গল্প (বাংলায়, যত খুশি লম্বা)</label><textarea id="gStory" rows="6" placeholder="গল্পটা এখানে লিখুন…"></textarea>
+        <label for="gN">প্যানেল সংখ্যা</label><select id="gN"><option>4</option><option selected>6</option><option>8</option><option>10</option></select>
+        <div class="row"><button class="btn" id="gCopy">১. Gemini-র জন্য কপি</button></div>
+        <label for="gAns">২. Gemini-র উত্তর এখানে পেস্ট করুন</label><textarea id="gAns" rows="4" placeholder='{"title": … }'></textarea>
+        <div class="row"><button class="btn y" id="gApply">৩. উত্তর বসান</button></div>
+        <p class="muted">Gemini-তে কপি করা লেখা পেস্ট করুন। উত্তরে যে লেখা আসবে (```json দিয়ে শুরু হলেও সমস্যা নেই) পুরোটা কপি করে এখানে দিন।</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sbs"><h3><span class="step">২</span>দৃশ্যের সেটিং</h3>
+    <div class="card"><div class="g3">
+      <div><label for="sLoc">জায়গা</label><select id="sLoc"></select><input id="sLocT" placeholder="নিজের মতো (English, ঐচ্ছিক)" style="margin-top:6px"></div>
+      <div><label for="sTime">সময় ও আলো</label><select id="sTime"></select><input id="sTimeT" placeholder="নিজের মতো (English, ঐচ্ছিক)" style="margin-top:6px"></div>
+      <div><label for="sSnd">আবহ শব্দ</label><select id="sSnd"></select><input id="sSndT" placeholder="নিজের মতো (English, ঐচ্ছিক)" style="margin-top:6px"></div>
+    </div>
+    <div class="g3"><div><label for="sDur">প্রতি ক্লিপের দৈর্ঘ্য</label><select id="sDur"><option value="4">৪ সেকেন্ড</option><option value="6">৬ সেকেন্ড</option><option value="8">৮ সেকেন্ড</option><option value="10">১০ সেকেন্ড</option></select></div></div>
+    <p class="muted">ক্যারেক্টার বদলাতে "পর্ব" ট্যাবে যান। নিজের লেখা ঘর ভরলে ড্রপডাউনের বদলে সেটাই prompt-এ যাবে।</p></div>
+  </div>
+
+  <div class="sbs"><h3><span class="step">৩</span>প্যানেল</h3>
+    <p class="muted" style="margin:0">হলুদ দাগওয়ালা প্যানেল থেকে নতুন ক্লিপ শুরু হয়। এক ক্লিপে ২–৩টা প্যানেল সবচেয়ে ভালো কাজ করে।</p>
+    <div class="row"><button class="btn g s" id="pAdd">+ প্যানেল যোগ</button><button class="btn g s" id="pAuto">ক্লিপ ভাগ আপনাআপনি</button><span class="muted" id="pInfo"></span></div>
+    <div class="pnls" id="pnls"></div>
+  </div>
+
+  <div class="sbs"><h3><span class="step">৪</span>এক ছবির স্টোরিবোর্ড</h3>
+    <div class="note">Gemini বা Nano Banana Pro-তে আগে ক্যারেক্টারদের Lock Sheet আপলোড করুন, তারপর prompt পেস্ট করুন। <b>ছবির মাপ নিচে যা লেখা সেটাই বাছবেন</b> — নাহলে প্যানেল আড়াআড়ি হয়ে যায়। এই ছবি শুধু গল্প দেখার জন্য; ভিডিওতে পুরো গ্রিড দেবেন না।</div>
+    <div id="grids"></div>
+  </div>
+
+  <div class="sbs"><h3><span class="step">৫</span>ক্লিপের ফ্রেম প্যাক (মূল পথ)</h3>
+    <div class="note">প্রতিটা ক্লিপ: <b>শুরুর ছবি → শেষের ছবি (শুরুর ছবি এডিট করে) → ভিডিও</b>। এক ক্লিপের শেষের ছবিই পরের ক্লিপের শুরুর ছবি — জোড়া মসৃণ হয়, ছবিও কম লাগে। ভিডিওর আগে দুটো ছবি পাশাপাশি রেখে দেখুন পেছনের দৃশ্য আর ক্যামেরা এক কিনা।</div>
+    <div id="packs"></div>
+  </div>
+
+  <div class="sbs"><h3><span class="step">৬</span>টুল</h3>
+    <div class="sbg">
+      <div class="card"><h3 style="font-size:18px">স্টোরিবোর্ড কেটে আলাদা প্যানেল</h3>
+        <label for="cFile">স্টোরিবোর্ড ছবি</label><input type="file" id="cFile" accept="image/*">
+        <div class="g3"><div><label for="cCols">কলাম</label><select id="cCols"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div><div><label for="cRows">সারি</label><select id="cRows"><option>1</option><option selected>2</option><option>3</option></select></div><div><label for="cStart">প্রথম প্যানেল নম্বর</label><input id="cStart" type="number" min="1" value="1"></div></div>
+        <label for="cTrim">সাদা দাগ বাদ: <span id="cTrimV">২%</span></label><input type="range" id="cTrim" min="0" max="8" step="0.5" value="2">
+        <canvas id="cPrev" class="cv" hidden></canvas>
+        <div class="row"><button class="btn" id="cCut" disabled>কাটো</button><button class="btn g" id="cAll" hidden>সব নামান</button></div>
+        <div class="cuts" id="cOut"></div>
+        <p class="muted" id="cNote">কাটা প্যানেল ছোট হয়। "বড় করে নতুন বানাও" prompt দিয়ে Nano Banana-তে 9:16 পরিষ্কার ছবি বানিয়ে তবেই first frame হিসেবে দিন।</p>
+      </div>
+      <div class="card"><h3 style="font-size:18px">নিজের ছবি দিয়ে স্টোরিবোর্ড শিট (PNG)</h3>
+        <label for="hFiles">প্যানেলের ছবিগুলো (ক্রম অনুযায়ী বাছুন)</label><input type="file" id="hFiles" accept="image/*" multiple>
+        <label for="hTheme">ডিজাইন</label><select id="hTheme"><option value="w">সাদা পরিষ্কার</option><option value="t">টিল ও গামছা</option></select>
+        <div class="row"><button class="btn" id="hMake" disabled>শিট বানাও</button><button class="btn g" id="hDl" hidden>PNG নামান</button></div>
+        <img id="hOut" class="cv" alt="স্টোরিবোর্ড শিট" hidden>
+        <p class="muted">প্রতিটা প্যানেলের নিচে নম্বর, শট আর সংলাপ বসে — ধাপ ৩-এর প্যানেল থেকে।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
 .stat{background:var(--teal);color:#fff;border-radius:16px;padding:14px 16px}
 .stat b{display:block;font-size:34px;line-height:1.1}
@@ -358,7 +463,7 @@ dialog::backdrop{background:rgba(5,20,18,.6)}
       <div class="row"><button class="btn y" id="imp">ইমপোর্ট করুন</button></div>
     </div>
   </div>
-  <p class="muted" style="margin-top:20px">গ্রাম রিল স্টুডিও v2.0 · <a href="https://claude.ai/artifact/WSookXEoNW6CTvUEqQ57Kx" target="_blank" rel="noopener">ব্যবহারের টিউটোরিয়াল</a></p>
+  <p class="muted" style="margin-top:20px">গ্রাম রিল স্টুডিও v2.1 · <a href="https://claude.ai/artifact/WSookXEoNW6CTvUEqQ57Kx" target="_blank" rel="noopener">ব্যবহারের টিউটোরিয়াল</a></p>
 </section>
 </main>
 
@@ -377,7 +482,7 @@ const OPT={
  snd:[['মোরগ ও দূরের পাখি','rooster crowing, distant birds'],['বাতাস ও কুয়াশা','soft wind, quiet foggy morning'],['হাটের কোলাহল','busy village market chatter'],['পানির শব্দ','gentle water lapping'],['বৃষ্টি','rain on tin roof'],['নীরব','very quiet ambience'],['শব্দ নয়','no sound']]
 };
 const MODES={image:['ছবি (Nano Banana)','প্রথম ফ্রেম বা পোস্টের ছবি। আগে ছবি যাচাই করুন, তারপর ভিডিও — এতে ক্রেডিট বাঁচে।'],frames:['Frames to Video','একজন ক্যারেক্টার: অনুমোদিত first-frame ছবি থেকে ৮ সেকেন্ডের নড়াচড়া।'],ingr:['Ingredients to Video','২–৩ জন একসাথে: প্রত্যেকের Lock Sheet ingredient হিসেবে দিন।'],extend:['Extend','আগের ক্লিপ থেকে একটানা পরের অংশ।']};
-const QC=['মুখ ও মাথা Lock Sheet-এর সঙ্গে মিলেছে','পোশাকের রং ও প্রপ ঠিক আছে','কোনো পাখি নেই (ময়না ছাড়া)','হাতে ৫ আঙুল, জিনিসে মিশে যায়নি','জিনিসের আকার বদলায়নি','ধোঁয়া/তরল ভুল নেই','পেছনের দৃশ্য কাঁপছে না','কোনো লেখা বা লোগো নেই','গল্পে শেষে মজার মোড় আছে','9:16, ক্যাপশন ও সাবটাইটেল তৈরি'];
+const QC=['মুখ ও মাথা Lock Sheet-এর সঙ্গে মিলেছে','পোশাকের রং ও প্রপ ঠিক আছে','কোনো পাখি নেই (ময়না ছাড়া)','হাতে ৫ আঙুল, জিনিসে মিশে যায়নি','জিনিসের আকার বদলায়নি','ধোঁয়া/তরল ভুল নেই','পেছনের দৃশ্য কাঁপছে না','কোনো লেখা বা লোগো নেই','গল্পে শেষে মজার মোড় আছে','9:16, ক্যাপশন ও সাবটাইটেল তৈরি','শুরু-শেষ ছবির পেছন ও ক্যামেরা এক'];
 const BEATS=['হুক','সমস্যা','চেষ্টা','পাঞ্চ'];
 const STATUS=['আইডিয়া','ছবি হয়েছে','ভিডিও হয়েছে','এডিট হয়েছে','পোস্ট নির্ধারিত','পোস্ট হয়েছে'];
 const PRE_ACT=['scratching head, confused','shivering from cold','walking slowly with his stick','holding a clay cup at chest level','laughing with eyes closed','pointing excitedly','running playfully'];
@@ -447,11 +552,11 @@ $('#imp').onclick=()=>{let d;try{d=JSON.parse($('#impTxt').value)}catch(e){toast
  ask('এখনকার ডেটা ব্যাকআপ দিয়ে বদলে যাবে (GitHub-এ সেভ না করা পর্যন্ত শুধু এই ডিভাইসে)। চালিয়ে যাবেন?',()=>{CH=d.characters;ST=d.studio;dirty();renderAll();toast('ইমপোর্ট হয়েছে — GitHub-এ সেভ করুন')})};
 
 /* ---------- routing ---------- */
-const views=['library','builder','episodes','schedule','ideas','caption','rules','settings'];
+const views=['library','builder','episodes','storyboard','schedule','ideas','caption','rules','settings'];
 const route=()=>{const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'library';
  document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
  document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+v));
- ({builder:renderBuilder,episodes:renderEps,schedule:renderSched,ideas:renderIdeas,caption:fillCapEp,rules:renderRules,settings:fillGH,library:renderLib})[v]();
+ ({builder:renderBuilder,episodes:renderEps,storyboard:renderSB,schedule:renderSched,ideas:renderIdeas,caption:fillCapEp,rules:renderRules,settings:fillGH,library:renderLib})[v]();
  document.querySelector('#nav a[aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'})};
 addEventListener('hashchange',route);
 const renderAll=()=>{$('#sub').textContent=ST.series+' · প্রোডাকশন স্টুডিও';route()};
@@ -471,13 +576,17 @@ const openChar=id=>{const c=byId(id);
  <div class="g2"><div>${field('eBn','বাংলা নাম',c.bn)}</div><div>${field('eEn','English নাম',c.en)}</div></div>
  ${field('eSig','চেনার চিহ্ন',c.sig)}${field('ePer','স্বভাব',c.persona)}${field('ePh','প্রিয় বাক্য',c.phrase)}
  ${field('eLock','Lock বর্ণনা (English — prompt-এ যায়)',c.lock,'',6)}
+ ${voiceForm(c)}
  <div class="row"><button class="btn" id="cpLock">Lock কপি</button><button class="btn g" id="cpH">@নাম কপি</button><button class="btn g" id="useC">দৃশ্যে নিন</button></div>
  <div class="row"><button class="btn y" id="svC">বদল সেভ</button><button class="btn r" id="delC">ক্যারেক্টার মুছুন</button><button class="btn g" id="cls">বন্ধ</button></div>
  <p class="muted">Lock বর্ণনা বদলালে চেহারার নিয়ম ভাঙতে পারে — সাবধানে বদলান। বদল সেভের পর GitHub-এ সেভ করুন।</p></div></div>`;
  const d=$('#dlg');d.showModal();
  $('#cpLock').onclick=()=>copy($('#eLock').value);$('#cpH').onclick=()=>copy('@'+c.h);
+ const vUpd=()=>{const v=readVoice();$('#vEn').textContent=voiceEn(v);$('#vBn').textContent=voiceBn(v)};
+ document.querySelectorAll('[data-v]').forEach(el=>{el.onchange=vUpd;el.oninput=vUpd});
+ $('#vCpEn').onclick=()=>copy(voiceEn(readVoice()),'কণ্ঠের বর্ণনা কপি হয়েছে');$('#vCpBn').onclick=()=>copy(voiceBn(readVoice()),'ভয়েস নির্দেশ কপি হয়েছে');
  $('#useC').onclick=()=>{B.sel=[id];saveB();d.close();location.hash='builder'};
- $('#svC').onclick=()=>{Object.assign(c,{bn:$('#eBn').value.trim()||c.bn,en:$('#eEn').value.trim(),sig:$('#eSig').value.trim(),persona:$('#ePer').value.trim(),phrase:$('#ePh').value.trim(),lock:$('#eLock').value.trim()});dirty();d.close();renderLib();toast('বদল হয়েছে — GitHub-এ সেভ করতে ভুলবেন না')};
+ $('#svC').onclick=()=>{Object.assign(c,{bn:$('#eBn').value.trim()||c.bn,en:$('#eEn').value.trim(),sig:$('#eSig').value.trim(),persona:$('#ePer').value.trim(),phrase:$('#ePh').value.trim(),lock:$('#eLock').value.trim(),voice:readVoice()});dirty();d.close();renderLib();toast('বদল হয়েছে — GitHub-এ সেভ করতে ভুলবেন না')};
  $('#delC').onclick=()=>{d.close();const used=ST.eps.filter(e=>e.chars.includes(id)).length;ask(`${c.bn} মুছে ফেলবেন?${used?` ${bnNum(used)}টা পর্বে এই ক্যারেক্টার আছে।`:''} ছবিও repo থেকে মুছবে।`,()=>{CH=CH.filter(x=>x!==c);ST.eps.forEach(e=>e.chars=e.chars.filter(x=>x!==id));B.sel=B.sel.filter(x=>x!==id);saveB();
   dirty();if(D.imgs[c.img])delete D.imgs[c.img];else if(c.img.startsWith('img/'))D.del=[...new Set([...(D.del||[]),c.img])];ls.set('grs.draft',D);renderLib();toast('মুছে ফেলা হয়েছে')})};
  $('#cls').onclick=()=>d.close()};
@@ -548,7 +657,7 @@ $('#sendP').onclick=()=>{const[eid,i]=$('#sendTo').value.split('|');const ep=ST.
 
 /* ---------- episodes ---------- */
 const srt=ep=>{let n=0;const t=s=>`00:00:${String(s).padStart(2,'0')},000`;return ep.clips.map((c,i)=>c.d.trim()?`${++n}\n${t(i*8+1)} --> ${t(i*8+7)}\n${c.d.trim()}\n`:'').filter(Boolean).join('\n')};
-const voice=ep=>`${ST.series} — পর্ব ${bnNum(ep.no)}: ${ep.title}\n\nক্যারেক্টার:\n${ep.chars.map(id=>{const c=byId(id);return c?`- ${c.bn}: ${c.persona||''}${c.phrase?` (প্রিয় বাক্য: "${c.phrase}")`:''}`:''}).join('\n')}\n\n${ep.clips.map((c,i)=>`[${bnNum(i*8)}–${bnNum(i*8+8)} সেকেন্ড] ${BEATS[i]}\nদৃশ্য: ${c.a}\nভয়েস: ${c.d||'(শুধু আবহ শব্দ)'}`).join('\n\n')}`;
+const voice=ep=>`${ST.series} — পর্ব ${bnNum(ep.no)}: ${ep.title}\n\nক্যারেক্টার:\n${ep.chars.map(id=>{const c=byId(id);return c?`- ${c.bn}: ${c.persona||''}${c.phrase?` (প্রিয় বাক্য: "${c.phrase}")`:''}\n  কণ্ঠ: ${voiceBn(c.voice||{})}\n  Voice: ${voiceEn(c.voice||{})}`:''}).join('\n')}\n\n${ep.clips.map((c,i)=>`[${bnNum(i*8)}–${bnNum(i*8+8)} সেকেন্ড] ${BEATS[i]}\nদৃশ্য: ${c.a}\nভয়েস: ${c.d||'(শুধু আবহ শব্দ)'}`).join('\n\n')}`;
 const epThumb=e=>imgSrc(e.img||byId(e.chars[0])?.img||'icon-192.png');
 const renderEps=()=>{const open=[...document.querySelectorAll('.ep[open]')].map(d=>d.dataset.id);
  $('#eps').innerHTML=ST.eps.slice().sort((a,b)=>a.no-b.no).map(e=>{const done=e.qc.length,g=e.gen||{img:0,vid:0,rej:0};
@@ -560,7 +669,7 @@ const renderEps=()=>{const open=[...document.querySelectorAll('.ep[open]')].map(
  <h3 class="sub3">Flow হিসাব</h3><div class="gen">${[['img','ছবি'],['vid','ভিডিও'],['rej','বাতিল']].map(([k,l])=>`<div>${l} <button class="btn g s" data-gd="${k}" aria-label="${l} কমান">−</button><b>${bnNum(g[k]||0)}</b><button class="btn g s" data-gu="${k}" aria-label="${l} বাড়ান">+</button></div>`).join('')}</div>
  <h3 class="sub3">QC চেকলিস্ট</h3><div class="qc">${QC.map((q,i)=>`<label><input type="checkbox" data-q="${i}" ${e.qc.includes(i)?'checked':''}> ${q}</label>`).join('')}</div>
  <label>নোট (কী ভুল হলো, কী শিখলাম)</label><textarea rows="2" data-k="notes">${esc(e.notes||'')}</textarea>
- <div class="row"><button class="btn" data-cap="1">ক্যাপশন</button><button class="btn g" data-all="1">৪ ক্লিপের prompt কপি</button><button class="btn g" data-vs="1">ভয়েস স্ক্রিপ্ট কপি</button><button class="btn g" data-srt="1">সাবটাইটেল (.srt) কপি</button>${FRAMED?'':'<button class="btn g" data-srtd="1">.srt নামান</button>'}<button class="btn r" data-del="1">পর্ব মুছুন</button></div></div></details>`}).join('')||'<p class="muted">এখনো কোনো পর্ব নেই।</p>'};
+ <div class="row"><button class="btn y" data-sb="1">স্টোরিবোর্ড</button><button class="btn" data-cap="1">ক্যাপশন</button><button class="btn g" data-all="1">৪ ক্লিপের prompt কপি</button><button class="btn g" data-vs="1">ভয়েস স্ক্রিপ্ট কপি</button><button class="btn g" data-srt="1">সাবটাইটেল (.srt) কপি</button>${FRAMED?'':'<button class="btn g" data-srtd="1">.srt নামান</button>'}<button class="btn r" data-del="1">পর্ব মুছুন</button></div></div></details>`}).join('')||'<p class="muted">এখনো কোনো পর্ব নেই।</p>'};
 const epOf=el=>ST.eps.find(e=>e.id===el.closest('.ep')?.dataset.id);
 $('#eps').addEventListener('change',e=>{const ep=epOf(e.target);if(!ep)return;const t=e.target,k=t.dataset.k;
  if(k){ep[k]=['no','status'].includes(k)?+t.value:t.value;dirty();if(k!=='notes')renderEps()}
@@ -576,6 +685,7 @@ $('#eps').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)
  if(s.srt){const x=srt(ep);x?copy(x,'সাবটাইটেল কপি হয়েছে — CapCut-এ .srt হিসেবে দিন'):toast('কোনো ক্লিপে সংলাপ নেই')}
  if(s.srtd){const x=srt(ep);x?download(`episode-${String(ep.no).padStart(2,'0')}.srt`,x,'application/x-subrip'):toast('কোনো ক্লিপে সংলাপ নেই')}
  if(s.cap){capSel=ep.id;location.hash='caption'}
+ if(s.sb){sbSel=ep.id;location.hash='storyboard'}
  if(s.del)ask(`পর্ব ${bnNum(ep.no)} মুছে ফেলবেন?`,()=>{ST.eps=ST.eps.filter(x=>x!==ep);dirty();renderEps()})});
 const newEp=(o={})=>{const no=Math.max(0,...ST.eps.map(e=>e.no))+1,ep={id:'e'+Date.now(),no,title:'নতুন পর্ব',titleEn:'',chars:['c01'],status:0,date:'',img:'',gen:{img:0,vid:0,rej:0},notes:'',qc:[],clips:BEATS.map(()=>({a:'',d:'',p:''})),cap:{hook:'',q:'',tags:'',hookEn:'',qEn:'',tagsEn:''},...o};ST.eps.push(ep);dirty();return ep};
 const openEp=id=>{location.hash='episodes';setTimeout(()=>{renderEps();const d=document.querySelector(`.ep[data-id="${id}"]`);if(d){d.open=true;d.scrollIntoView({behavior:'smooth'})}},30)};
@@ -629,6 +739,204 @@ const renderRules=()=>{$('#ruleList').innerHTML=ST.rules.map(r=>`<div class="rl"
 $('#ruleList').addEventListener('change',e=>{const r=ST.rules.find(x=>x.id===e.target.closest('[data-r]')?.dataset.r);if(r){r.on=e.target.checked;delete B.off[r.id];saveB();dirty()}});
 $('#ruleList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('[data-r]').dataset.r;const r=ST.rules.find(x=>x.id===id);ask(`"${r.bn}" নিয়মটা মুছবেন?`,()=>{ST.rules=ST.rules.filter(x=>x!==r);dirty();renderRules()})});
 $('#addRule').onclick=()=>{const bn=$('#nrBn').value.trim(),en=$('#nrEn').value.trim();if(!bn||!en){toast('দুটো ঘরই পূরণ করুন');return}ST.rules.push({id:'r'+Date.now(),bn,en,on:true});$('#nrBn').value='';$('#nrEn').value='';dirty();renderRules();toast('নিয়ম যোগ হয়েছে — এখন থেকে সব prompt-এ বসবে')};
+
+/* ---------- storyboard ---------- */
+const bnI=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const SHOT=[['ওয়াইড','wide shot'],['ফুল বডি','full-body shot'],['মিডিয়াম','medium shot'],['ক্লোজ-আপ','close-up'],['খুব কাছ থেকে','extreme close-up']];
+const ANG=[['চোখের সমান','eye level'],['নিচু থেকে','low angle'],['উঁচু থেকে','high angle'],['পাশ থেকে','side view'],['পেছন থেকে','from behind']];
+const MOVE=[['স্থির','static camera'],['ধীরে কাছে','slow push-in'],['ধীরে দূরে','slow pull-out'],['ধীরে পাশে','slow pan'],['অনুসরণ','tracking shot']];
+const ASPECTS=[['9:16',.5625],['3:4',.75],['4:5',.8],['1:1',1],['4:3',1.333],['16:9',1.778]];
+const RECREATE='Recreate the uploaded storyboard panel as a single full-screen vertical 9:16 image in high detail. Keep the same composition, pose, expression, setting and light. Match every character EXACTLY to the uploaded reference sheets (face, head size, hair, clothes colours, props at full size). One image only — no borders, no grid, no text, no panel numbers, no birds. Style: '+STYLE+'.';
+let sbSel=null;
+const sbEp=()=>ST.eps.find(e=>e.id===sbSel);
+const sbOf=ep=>{if(!ep.sb)ep.sb={story:'',loc:0,time:0,snd:0,locT:'',timeT:'',sndT:'',dur:10,panels:[]};return ep.sb};
+const newPanel=o=>({a:'',bn:'',shot:2,ang:0,move:0,d:'',ch:'',cut:false,...o});
+const autoCut=ps=>{const n=ps.length;ps.forEach(p=>p.cut=false);if(!n)return;const g=n<=3?1:Math.ceil(n/3),base=Math.floor(n/g),extra=n%g;let i=0;for(let k=0;k<g;k++){if(ps[i])ps[i].cut=true;i+=base+(k<extra?1:0)}};
+const groups=ps=>{const G=[];ps.forEach((p,i)=>{if(i===0||p.cut)G.push([]);G[G.length-1].push(i)});return G};
+const sbSet=(sb,k)=>{const t=(sb[k+'T']||'').trim();return t||OPT[k][sb[k]]?.[1]||''};
+const charLines=ep=>ep.chars.map(byId).filter(Boolean).map(c=>`- @${c.h} (${c.en||c.bn}): ${c.lock}.`).join('\n')||'- (choose characters in the episode)';
+const dot=t=>/[.!?।]$/.test(t)?t:t+'.';
+const pDesc=p=>dot((p.a||'').trim()||((p.bn||'').trim()?`(described in Bengali) ${p.bn.trim()}`:'(describe this panel)'));
+const pLine=(p,withShot=true)=>`${withShot?SHOT[p.shot][1]+', '+ANG[p.ang][1]+': ':''}${pDesc(p)}${p.ch.trim()?' Visible change: '+p.ch.trim()+'.':''}`;
+const birdRule=ep=>ep.chars.some(id=>byId(id)?.h==='Moyna')?'no birds other than the myna character':'no birds';
+const layout=c=>c<=3?[c,1]:c===4?[2,2]:[3,2];
+const nearestAspect=(cols,rows)=>{const r=cols*9/(rows*16);return ASPECTS.reduce((a,b)=>Math.abs(b[1]-r)<Math.abs(a[1]-r)?b:a)[0]};
+const chunks=n=>n<=6?[[0,n]]:[[0,Math.ceil(n/2)],[Math.ceil(n/2),n]];
+
+const gridPrompt=(ep,from,to,part,total)=>{const sb=sbOf(ep),ps=sb.panels.slice(from,to),c=ps.length,[cols,rows]=layout(c),asp=nearestAspect(cols,rows);
+ const L=[`Create ONE storyboard image: a clean grid of ${c} equal panels, ${cols} column${cols>1?'s':''} × ${rows} row${rows>1?'s':''}${c<cols*rows?' (leave the last cell plain white)':''}, separated by thin white gutters. EVERY panel is a tall vertical 9:16 frame. The whole image has a ${asp} aspect ratio. Read the panels left to right, top row first.`];
+ if(total>1)L.push(`This image is part ${part} of ${total}: it shows story panels ${from+1}–${to}.`);
+ L.push('','CHARACTERS (use the uploaded reference images exactly, in every panel where they appear):',charLines(ep),'',`SETTING (the same place in all panels): ${sbSet(sb,'loc')}. Time and light: ${sbSet(sb,'time')}.`,'','PANELS:');
+ ps.forEach((p,i)=>L.push(`${i+1}. ${pLine(p)}`));
+ L.push('','RULES:','- Each character appears at most ONCE per panel; never duplicate anyone.','- Same faces, head sizes, hair, clothes colours and props in every panel; props keep their full size and shape.','- Make the key visual of each panel obvious (light, position, expression).',`- Style: ${STYLE}.`,`- No text, no panel numbers, no captions, no speech bubbles, no logos, ${birdRule(ep)}.`,'- Hands with five fingers, feet with five separate toes.');
+ return {text:L.join('\n'),asp,cols,rows,from,to}};
+
+const timeSlots=(D,m)=>Array.from({length:m},(_,k)=>[Math.round(D*k/m),Math.round(D*(k+1)/m)]);
+const packFor=(ep,g,k,G)=>{const sb=sbOf(ep),ps=sb.panels,first=ps[g[0]],last=ps[g[g.length-1]],D=+sb.dur||8,bird=birdRule(ep);
+ const start=k===0?[`Create a single full-screen vertical 9:16 image — the START frame of a video clip.`,'','CHARACTERS (match the uploaded reference sheets EXACTLY):',charLines(ep),'',`SCENE: ${sbSet(sb,'loc')}. ${sbSet(sb,'time')}.`,`${SHOT[first.shot][1]}, ${ANG[first.ang][1]}, camera static: ${pDesc(first)}`,'',`One image only — no grid, no borders, no text, ${bird}. Hands with five fingers, feet with five toes. Style: ${STYLE}.`].join('\n'):null;
+ const same=g.length===1;
+ const end=[`Edit the uploaded START image of this clip. Keep EVERYTHING identical — the same camera position and framing, the same background, buildings, trees, fence, ground, props, light and weather. Change ONLY this:`,`- ${same?'A moment later in the same action: ':''}${pDesc(last)}`,last.ch.trim()?`- Visible change: ${last.ch.trim()}`:null,first.shot!==last.shot?`- (The video will reach this with a slow push-in, so keep the background exactly the same.)`:null,'',`Keep every character exactly as in the reference sheets. Vertical 9:16. No new characters, no text, ${bird}.`].filter(x=>x!==null).join('\n');
+ const slots=timeSlots(D,g.length),moves=[...new Set(g.map(i=>MOVE[ps[i].move][1]))];
+ const V=[`A ${D}-second vertical 9:16 video going from the start frame to the end frame in ONE continuous shot.`,'','CHARACTERS (identical to the frames):',ep.chars.map(byId).filter(Boolean).map(c=>`- ${c.en||c.bn}`).join('\n'),''];
+ g.forEach((i,x)=>{const p=ps[i];V.push(`${slots[x][0]}–${slots[x][1]}s: ${pLine(p)}${p.d.trim()?' (dialogue is added later in editing)':''}`)});
+ V.push('',`CAMERA: ${moves.join(', then ')}. The camera never cuts and the background never changes.`,'','RULES:','- Keep every face, head size, hair, clothes colour and prop identical to the frames for the whole clip.');
+ ST.rules.forEach(r=>{if(r.on)V.push('- '+r.en)});
+ V.push(`- No text, no captions, ${bird}.`,'',`SOUND: ${sbSet(sb,'snd')}, no music.`);
+ return {start,end,video:V.join('\n'),from:g[0]+1,to:g[g.length-1]+1,D}};
+
+const fillSel=(id,arr)=>{$('#'+id).innerHTML=arr.map((o,i)=>`<option value="${i}">${esc(o[0])}</option>`).join('')};
+['loc','time','snd'].forEach(k=>fillSel('s'+k[0].toUpperCase()+k.slice(1),OPT[k]));
+const opts=(arr,v)=>arr.map((o,i)=>`<option value="${i}" ${i==v?'selected':''}>${esc(o[0])}</option>`).join('');
+
+const renderSB=()=>{const list=ST.eps.slice().sort((a,b)=>a.no-b.no);if(!sbSel||!sbEp())sbSel=list[list.length-1]?.id||null;
+ $('#sbEp').innerHTML=list.map(e=>`<option value="${e.id}">পর্ব ${bnNum(e.no)} · ${esc(e.title)}</option>`).join('');if(sbSel)$('#sbEp').value=sbSel;
+ const ep=sbEp();if(!ep){$('#pnls').innerHTML='<p class="muted">আগে একটা পর্ব বানান।</p>';$('#grids').innerHTML='';$('#packs').innerHTML='';return}
+ const sb=sbOf(ep);
+ $('#fChars').innerHTML=ep.chars.map(id=>byId(id)).filter(Boolean).map(c=>`<span class="chip" aria-pressed="true" style="font-size:14px">${esc(c.bn)}</span>`).join('')||'<span class="muted">পর্বে ক্যারেক্টার নেই</span>';
+ ['loc','time','snd'].forEach(k=>{const K=k[0].toUpperCase()+k.slice(1);$('#s'+K).value=sb[k];$('#s'+K+'T').value=sb[k+'T']||''});$('#sDur').value=String(sb.dur||10);
+ $('#gStory').value=sb.story||'';
+ renderPanels();renderOut()};
+const renderPanels=()=>{const ep=sbEp();if(!ep)return;const ps=sbOf(ep).panels,G=groups(ps);
+ $('#pInfo').textContent=ps.length?`${bnI(ps.length)}টা প্যানেল · ${bnI(G.length)}টা ক্লিপ`:'';
+ const clipOf=i=>G.findIndex(g=>g.includes(i))+1;
+ $('#pnls').innerHTML=ps.map((p,i)=>`<div class="pnl ${i===0||p.cut?'cut':''}" data-i="${i}"><h4><span>প্যানেল ${bnI(i+1)}</span><small class="muted">ক্লিপ ${bnI(clipOf(i))}</small><span><button class="btn g s" data-mv="-1" aria-label="উপরে">↑</button> <button class="btn g s" data-mv="1" aria-label="নিচে">↓</button> <button class="btn g s" data-rm="1" aria-label="মুছুন">✕</button></span></h4>
+ ${i>0?`<label class="cutl"><input type="checkbox" data-f="cut" ${p.cut?'checked':''}> এখান থেকে নতুন ক্লিপ</label>`:''}
+ <label>দৃশ্য (English)</label><textarea rows="2" data-f="a" placeholder="e.g. Kaka drags his stool toward the sunlight">${esc(p.a)}</textarea>
+ <label>বাংলায় (নিজের জন্য)</label><textarea rows="2" data-f="bn">${esc(p.bn)}</textarea>
+ <div class="g3"><div><label>শট</label><select data-f="shot">${opts(SHOT,p.shot)}</select></div><div><label>কোণ</label><select data-f="ang">${opts(ANG,p.ang)}</select></div><div><label>ক্যামেরা</label><select data-f="move">${opts(MOVE,p.move)}</select></div></div>
+ <label>সংলাপ (বাংলা)</label><input data-f="d" value="${esc(p.d)}">
+ <label>কী বদলাল? (প্রপ, পোশাক, আলো)</label><input data-f="ch" value="${esc(p.ch)}" placeholder="e.g. sunlight now only on his feet"></div>`).join('')||'<p class="muted">এখনো প্যানেল নেই — ধাপ ১ থেকে বানান, অথবা "+ প্যানেল যোগ" চাপুন।</p>'};
+const card=(title,txt,extra='')=>`<div class="pr"><label>${title}</label><textarea readonly>${esc(txt)}</textarea><div class="row"><button class="btn s" data-cp="1">কপি</button>${extra}</div></div>`;
+const renderOut=()=>{const ep=sbEp();if(!ep)return;const sb=sbOf(ep),n=sb.panels.length;
+ if(!n){$('#grids').innerHTML='<p class="muted">প্যানেল বানালে এখানে prompt আসবে।</p>';$('#packs').innerHTML='';return}
+ const C=chunks(n);$('#grids').innerHTML=C.map(([f,t],k)=>{const g=gridPrompt(ep,f,t,k+1,C.length);return `<div class="pack"><h4>${C.length>1?`স্টোরিবোর্ড ছবি ${bnI(k+1)} — প্যানেল ${bnI(f+1)}–${bnI(t)}`:'স্টোরিবোর্ড ছবি'}</h4><p class="muted" style="margin:0">গ্রিড ${bnI(g.cols)} কলাম × ${bnI(g.rows)} সারি · <b>Gemini-তে ছবির মাপ ${g.asp} বাছুন</b>${n>6?' · ৬টার বেশি প্যানেল তাই দুই ছবিতে ভাগ — প্রতিটা প্যানেল বড় থাকে':''}</p>${card('prompt',g.text)}</div>`}).join('');
+ const G=groups(sb.panels);
+ $('#packs').innerHTML=G.map((g,k)=>{const P=packFor(ep,g,k,G),names=ep.chars.map(byId).filter(Boolean).map(c=>c.bn).join(', ');
+  return `<div class="pack"><h4>ক্লিপ ${bnI(k+1)} · প্যানেল ${bnI(P.from)}${P.to!==P.from?'–'+bnI(P.to):''} · ${bnI(P.D)} সেকেন্ড</h4>
+  ${P.start?card('ক. শুরুর ছবি — Gemini/Nano Banana, মাপ 9:16 (আগে Lock Sheet আপলোড)',P.start):`<div class="note"><b>ক. শুরুর ছবি:</b> ক্লিপ ${bnI(k)}-এর শেষের ছবিটাই এই ক্লিপের শুরুর ছবি — নতুন ছবি লাগবে না।</div>`}
+  ${card('খ. শেষের ছবি — একই চ্যাটে, শুরুর ছবি + Lock Sheet আপলোড করে',P.end)}
+  ${card(`গ. ভিডিও — Flow → Frames to Video, 9:16, ${bnI(P.D)} সেকেন্ড`,P.video)}
+  <div class="note"><b>Flow-এ যা দেবেন:</b> Frames to Video → শুরুতে ছবি ক, শেষে ছবি খ → মাপ 9:16 → দৈর্ঘ্য ${bnI(P.D)} সেকেন্ড${[4,6,8].includes(P.D)?'':' (১০ সেকেন্ড না থাকলে ৮ বাছুন)'} → prompt গ। ক্যারেক্টার: ${esc(names)}। ভিডিওর আগে ক আর খ পাশাপাশি রেখে মিলিয়ে নিন।${k<G.length-1?` <b>ছবি খ রেখে দিন — ক্লিপ ${bnI(k+2)} এখান থেকে শুরু।</b>`:''}</div></div>`}).join('')};
+
+$('#sbEp').onchange=e=>{sbSel=e.target.value;renderSB()};
+$('#sbNew').onclick=()=>{const ep=newEp();sbSel=ep.id;renderSB();toast('নতুন পর্ব — "পর্ব" ট্যাবে নাম আর ক্যারেক্টার ঠিক করুন')};
+['Loc','Time','Snd'].forEach(K=>{const k=K.toLowerCase();$('#s'+K).onchange=e=>{const sb=sbOf(sbEp());sb[k]=+e.target.value;dirty();renderOut()};$('#s'+K+'T').oninput=e=>{const sb=sbOf(sbEp());sb[k+'T']=e.target.value;clearTimeout(e.target._d);e.target._d=setTimeout(()=>{dirty();renderOut()},400)}});
+$('#sDur').onchange=e=>{sbOf(sbEp()).dur=+e.target.value;dirty();renderOut()};
+$('#pnls').addEventListener('input',e=>{const t=e.target,c=t.closest('.pnl');if(!c||!t.dataset.f||t.type==='checkbox'||t.tagName==='SELECT')return;const p=sbOf(sbEp()).panels[+c.dataset.i];p[t.dataset.f]=t.value;clearTimeout(t._d);t._d=setTimeout(()=>{dirty();renderOut()},400)});
+$('#pnls').addEventListener('change',e=>{const t=e.target,c=t.closest('.pnl');if(!c||!t.dataset.f)return;const p=sbOf(sbEp()).panels[+c.dataset.i];
+ if(t.type==='checkbox'){p.cut=t.checked;dirty();renderPanels();renderOut()}else if(t.tagName==='SELECT'){p[t.dataset.f]=+t.value;dirty();renderOut()}});
+$('#pnls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('.pnl'),ps=sbOf(sbEp()).panels,i=+c.dataset.i;
+ if(b.dataset.rm){ask(`প্যানেল ${bnI(i+1)} মুছবেন?`,()=>{ps.splice(i,1);if(ps[0])ps[0].cut=false;dirty();renderPanels();renderOut()});return}
+ if(b.dataset.mv){const j=i+(+b.dataset.mv);if(j<0||j>=ps.length)return;[ps[i],ps[j]]=[ps[j],ps[i]];dirty();renderPanels();renderOut()}});
+$('#pAdd').onclick=()=>{const ep=sbEp();if(!ep)return;const ps=sbOf(ep).panels;ps.push(newPanel());dirty();renderPanels();renderOut()};
+$('#pAuto').onclick=()=>{const ep=sbEp();if(!ep)return;autoCut(sbOf(ep).panels);dirty();renderPanels();renderOut();toast('ক্লিপ ভাগ হয়েছে')};
+$('#grids').addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b)copy(b.closest('.pr').querySelector('textarea').value,'Prompt কপি হয়েছে')});
+$('#packs').addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b)copy(b.closest('.pr').querySelector('textarea').value,'Prompt কপি হয়েছে')});
+
+/* form → panels */
+$('#fMake').onclick=()=>{const ep=sbEp();if(!ep){toast('আগে পর্ব বাছুন');return}const prob=$('#fProb').value.trim(),tr=$('#fTry').value.trim(),tw=$('#fTwist').value.trim(),n=+$('#fN').value;
+ if(!prob||!tr||!tw){toast('তিনটা প্রশ্নেরই উত্তর দিন');return}
+ const go=()=>{const punch=Math.max(1,Math.round(n*0.2)),probN=Math.max(1,Math.round((n-1-punch)/2)),tryN=n-1-punch-probN,ps=[];
+  ps.push(newPanel({bn:'শুরু — '+prob,shot:0,ang:0,move:1}));
+  for(let i=0;i<probN;i++)ps.push(newPanel({bn:`সমস্যা${probN>1?` (${bnI(i+1)})`:''} — `+prob,shot:i%2?3:2}));
+  for(let i=0;i<tryN;i++)ps.push(newPanel({bn:`চেষ্টা${tryN>1?` (${bnI(i+1)})`:''} — `+tr,shot:i%2?1:2,move:i%2?4:0}));
+  for(let i=0;i<punch;i++)ps.push(newPanel({bn:`মজার মোড়${punch>1?` (${bnI(i+1)})`:''} — `+tw,shot:i===punch-1?3:0,move:1}));
+  autoCut(ps);sbOf(ep).panels=ps;dirty();renderPanels();renderOut();toast(`${bnI(n)}টা প্যানেল সাজানো হয়েছে — প্রতিটায় দৃশ্যটা আরও নির্দিষ্ট করে লিখুন`)};
+ sbOf(ep).panels.length?ask('এই পর্বের আগের প্যানেলগুলো বদলে যাবে। চালিয়ে যাবেন?',go):go()};
+
+/* Gemini round trip */
+const geminiAsk=(ep,story,n)=>{const cs=ep.chars.map(byId).filter(Boolean);return `You are a storyboard artist for short vertical (9:16) Facebook Reels — a Bangladeshi village cartoon series "${ST.seriesEn}" (${ST.series}).
+Turn the STORY below into exactly ${n} storyboard panels. Each panel is one visual beat — a moment that changes what the viewer understands. Panel 1 must be a strong hook that grabs attention in the first 2 seconds. The last panel is the funny payoff.
+Rules for every panel: one simple action, at most 3 characters, every character appears once, hands never bring objects to the face, no steam or smoke from drinks, no text in the picture, no birds (except the myna character if listed).
+Group the panels into video clips of 2–3 panels (set "newClip": true on the first panel of each clip; panel 1 always true).
+
+AVAILABLE CHARACTERS (use their exact "id"):
+${cs.map(c=>`- id "${c.id}": ${c.en||c.bn} — ${c.sig}. Personality: ${c.persona||''}`).join('\n')||'- (none selected)'}
+
+STORY (Bengali):
+${story}
+
+Reply with ONLY one JSON object, no explanation, in this exact shape:
+{
+ "title": "Bengali episode title",
+ "titleEn": "English episode title",
+ "characters": ["c01"],
+ "location": "one English sentence describing the single location",
+ "time": "English: time of day, weather and light",
+ "sound": "English: ambient sounds",
+ "panels": [
+  {"action": "one clear English sentence for the image/video model", "bn": "same in Bengali", "shot": "wide|full|medium|close|xclose", "angle": "eye|low|high|side|back", "move": "static|push|pull|pan|track", "dialogue": "short Bengali line or empty", "change": "English: what visibly changes vs the previous panel, or empty", "newClip": true}
+ ],
+ "hook": "Bengali caption hook line", "hookEn": "English caption hook line",
+ "question": "Bengali question for comments", "questionEn": "English question for comments"
+}`};
+$('#gCopy').onclick=()=>{const ep=sbEp();if(!ep){toast('আগে পর্ব বাছুন');return}const s=$('#gStory').value.trim();if(!s){toast('আগে গল্প লিখুন');return}sbOf(ep).story=s;dirty();copy(geminiAsk(ep,s,+$('#gN').value),'কপি হয়েছে — Gemini-তে পেস্ট করুন')};
+const MAPI=(arr,keys,v)=>Math.max(0,keys.indexOf(v));
+$('#gApply').onclick=()=>{const ep=sbEp();if(!ep)return;let raw=$('#gAns').value.trim();const m=raw.match(/\{[\s\S]*\}/);let j;try{j=JSON.parse(m?m[0]:raw)}catch(e){toast('উত্তরটা পড়া যায়নি — Gemini-র পুরো উত্তর কপি করে আবার দিন');return}
+ if(!Array.isArray(j.panels)||!j.panels.length){toast('উত্তরে প্যানেল নেই');return}
+ const go=()=>{const sb=sbOf(ep);
+  sb.panels=j.panels.map((p,i)=>newPanel({a:p.action||'',bn:p.bn||'',shot:MAPI(SHOT,['wide','full','medium','close','xclose'],p.shot),ang:MAPI(ANG,['eye','low','high','side','back'],p.angle),move:MAPI(MOVE,['static','push','pull','pan','track'],p.move),d:p.dialogue||'',ch:p.change||'',cut:i>0&&!!p.newClip}));
+  if(!sb.panels.slice(1).some(p=>p.cut))autoCut(sb.panels);
+  if(j.location)sb.locT=j.location;if(j.time)sb.timeT=j.time;if(j.sound)sb.sndT=j.sound;
+  const cs=(j.characters||[]).filter(byId);if(cs.length)ep.chars=cs.slice(0,3);
+  if(j.title)ep.title=j.title;if(j.titleEn)ep.titleEn=j.titleEn;
+  ep.cap=ep.cap||{};if(j.hook)ep.cap.hook=j.hook;if(j.hookEn)ep.cap.hookEn=j.hookEn;if(j.question)ep.cap.q=j.question;if(j.questionEn)ep.cap.qEn=j.questionEn;
+  $('#gAns').value='';dirty();renderSB();toast(`${bnI(sb.panels.length)}টা প্যানেল বসানো হয়েছে, ক্যাপশনও তৈরি`)};
+ sbOf(ep).panels.length?ask('এই পর্বের আগের প্যানেলগুলো বদলে যাবে। চালিয়ে যাবেন?',go):go()};
+
+/* splitter */
+let cImg=null,cParts=[];
+const drawPrev=()=>{if(!cImg)return;const cv=$('#cPrev'),W=Math.min(900,cImg.width),H=Math.round(cImg.height*W/cImg.width),x=cv.getContext('2d');cv.width=W;cv.height=H;cv.hidden=false;x.drawImage(cImg,0,0,W,H);
+ const cols=+$('#cCols').value,rows=+$('#cRows').value,t=+$('#cTrim').value/100;x.lineWidth=2;
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const cw=W/cols,ch=H/rows;x.strokeStyle='#d7263d';x.strokeRect(c*cw+cw*t,r*ch+ch*t,cw*(1-2*t),ch*(1-2*t))}};
+$('#cFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{cImg=i;$('#cCut').disabled=false;drawPrev()};i.src=URL.createObjectURL(f)};
+['cCols','cRows'].forEach(id=>$('#'+id).onchange=drawPrev);
+$('#cTrim').oninput=e=>{$('#cTrimV').textContent=String(e.target.value).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d])+'%';drawPrev()};
+$('#cCut').onclick=()=>{if(!cImg)return;const cols=+$('#cCols').value,rows=+$('#cRows').value,t=+$('#cTrim').value/100,st=Math.max(1,+$('#cStart').value||1),ep=sbEp(),ps=ep?sbOf(ep).panels:[];cParts=[];
+ const cw=cImg.width/cols,ch=cImg.height/rows;
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const sx=c*cw+cw*t,sy=r*ch+ch*t,sw=cw*(1-2*t),sh=ch*(1-2*t),cv=document.createElement('canvas');cv.width=Math.round(sw);cv.height=Math.round(sh);cv.getContext('2d').drawImage(cImg,sx,sy,sw,sh,0,0,cv.width,cv.height);cParts.push({url:cv.toDataURL('image/png'),n:st+cParts.length})}
+ const epNo=ep?String(ep.no).padStart(2,'0'):'00';
+ $('#cOut').innerHTML=cParts.map((p,i)=>`<figure><img src="${p.url}" alt="প্যানেল ${p.n}"><figcaption>প্যানেল ${bnI(p.n)}</figcaption><div class="row" style="justify-content:center;margin-top:4px">${FRAMED?'':`<button class="btn g s" data-dl="${i}">নামান</button>`}<button class="btn s" data-rc="${i}">বড় করার prompt</button></div></figure>`).join('');
+ $('#cAll').hidden=FRAMED;$('#cNote').textContent=FRAMED?'প্রিভিউতে ফাইল নামানো যায় না — ছবিতে চেপে ধরে বা রাইট-ক্লিক করে সেভ করুন, অথবা Pages-এর অ্যাপ ব্যবহার করুন।':'কাটা প্যানেল ছোট হয়। "বড় করার prompt" দিয়ে Nano Banana-তে 9:16 পরিষ্কার ছবি বানিয়ে তবেই first frame হিসেবে দিন।';
+ $('#cOut').dataset.ep=epNo};
+const dlURL=(url,name)=>{const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove()};
+$('#cOut').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ep=$('#cOut').dataset.ep||'00';
+ if(b.dataset.dl){const p=cParts[+b.dataset.dl];dlURL(p.url,`ep${ep}-panel${String(p.n).padStart(2,'0')}.png`)}
+ if(b.dataset.rc){const p=cParts[+b.dataset.rc],e2=sbEp(),pn=e2?sbOf(e2).panels[p.n-1]:null;copy(RECREATE+(pn?`\nThis is storyboard panel ${p.n}: ${pLine(pn)}`:''),'বড় করার prompt কপি হয়েছে — প্যানেল ছবি আর Lock Sheet সহ দিন')}};
+$('#cAll').onclick=()=>{const ep=$('#cOut').dataset.ep||'00';cParts.forEach((p,i)=>setTimeout(()=>dlURL(p.url,`ep${ep}-panel${String(p.n).padStart(2,'0')}.png`),i*350))};
+
+/* sheet */
+let hFiles=[],hURL='';
+$('#hFiles').onchange=e=>{hFiles=[...e.target.files];$('#hMake').disabled=!hFiles.length};
+const loadImg=f=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(f)});
+const wrap=(x,t,maxW)=>{const w=t.split(' '),L=[];let cur='';w.forEach(s=>{const tryS=cur?cur+' '+s:s;if(x.measureText(tryS).width>maxW&&cur){L.push(cur);cur=s}else cur=tryS});if(cur)L.push(cur);return L};
+$('#hMake').onclick=async()=>{if(!hFiles.length)return;const ep=sbEp(),ps=ep?sbOf(ep).panels:[],n=hFiles.length,teal=$('#hTheme').value==='t';
+ try{await document.fonts.load('600 26px "Hind Siliguri"');await document.fonts.load('700 44px "Hind Siliguri"')}catch(e){}
+ const imgs=await Promise.all(hFiles.map(loadImg)),cols=n<=4?n:n<=6?3:5,rows=Math.ceil(n/cols),CW=360,CH=640,CAP=118,G=24,HEAD=128;
+ const cv=document.createElement('canvas');cv.width=G+cols*(CW+G);cv.height=HEAD+rows*(CH+CAP+G)+G;const x=cv.getContext('2d');
+ x.fillStyle=teal?'#0f4c4a':'#ffffff';x.fillRect(0,0,cv.width,cv.height);
+ if(teal){for(let i=0;i<cv.width;i+=28){x.fillStyle='#d7263d';x.fillRect(i,HEAD-18,14,14)}}
+ x.fillStyle=teal?'#ffffff':'#14211f';x.font='700 44px "Hind Siliguri", sans-serif';x.fillText(ep?`${ST.series} — পর্ব ${bnNum(ep.no)}: ${ep.title}`:ST.series,G,62);
+ x.font='500 22px "Hind Siliguri", sans-serif';x.fillStyle=teal?'#cfe3df':'#5b6b68';x.fillText(`স্টোরিবোর্ড · ${bnI(n)} প্যানেল${ep?' · '+ep.chars.map(id=>byId(id)?.bn).filter(Boolean).join(', '):''}`,G,96);
+ imgs.forEach((im,i)=>{const c=i%cols,r=Math.floor(i/cols),X=G+c*(CW+G),Y=HEAD+r*(CH+CAP+G);
+  const s=Math.max(CW/im.width,CH/im.height),w=im.width*s,h=im.height*s;x.save();x.beginPath();x.rect(X,Y,CW,CH);x.clip();x.drawImage(im,X+(CW-w)/2,Y+(CH-h)/2,w,h);x.restore();
+  x.strokeStyle=teal?'#f2c230':'#dce5e0';x.lineWidth=3;x.strokeRect(X,Y,CW,CH);
+  const p=ps[i];x.fillStyle=teal?'#f2c230':'#d7263d';x.font='700 24px "Hind Siliguri", sans-serif';x.fillText(`${bnI(i+1)}${p?' · '+SHOT[p.shot][0]+' · '+MOVE[p.move][0]:''}`,X,Y+CH+32);
+  x.fillStyle=teal?'#ffffff':'#14211f';x.font='500 21px "Hind Siliguri", sans-serif';const txt=p?(p.d.trim()?'“'+p.d.trim()+'”':(p.bn||p.a||'')):'';wrap(x,txt,CW).slice(0,3).forEach((l,k)=>x.fillText(l,X,Y+CH+62+k*26))});
+ hURL=cv.toDataURL('image/png');$('#hOut').src=hURL;$('#hOut').hidden=false;$('#hDl').hidden=FRAMED;if(FRAMED)toast('প্রিভিউতে নামানো যায় না — ছবিতে চেপে ধরে সেভ করুন');};
+$('#hDl').onclick=()=>{const ep=sbEp();dlURL(hURL,`storyboard-ep${ep?String(ep.no).padStart(2,'0'):'00'}.png`)};
+
+/* ---------- voice profile ---------- */
+const VO={g:[['পুরুষ','male'],['নারী','female'],['প্রাণী/কার্টুন','cartoon creature']],age:[['শিশু','child'],['কিশোর','teenage'],['তরুণ','young adult'],['মাঝবয়সী','middle-aged'],['বয়স্ক','elderly'],['খুব বৃদ্ধ','very old']],p:[['নিচু','low-pitched'],['মাঝারি','medium-pitched'],['উঁচু','high-pitched']],pace:[['ধীর','slow, deliberate pacing'],['স্বাভাবিক','natural pacing'],['দ্রুত','fast, excited pacing']],tim:[['ভাঙা খসখসে','gravelly, cracked'],['মোটা ভারী','deep and rich'],['মিষ্টি পরিষ্কার','sweet and clear'],['নাকি সুর','nasal'],['নরম ফিসফিসে','soft and breathy']],tone:[['মজার','playful and funny'],['স্নেহময়','warm and caring'],['কড়া','stern'],['উত্তেজিত','excited and energetic'],['উদাস','dreamy and melancholic'],['দুষ্টু','mischievous']],dia:[['মান বাংলা','standard Bangladeshi Bengali'],['গ্রামীণ টান','rural Bangladeshi Bengali'],['বরিশালের টান','the Barishal dialect of Bengali'],['চট্টগ্রামের টান','the Chittagong dialect of Bengali'],['সিলেটের টান','the Sylheti dialect of Bengali']]};
+const VLAB={g:'ধরন',age:'বয়স',p:'গলার উচ্চতা',pace:'গতি',tim:'গলার রং',tone:'ভঙ্গি',dia:'টান'};
+const vDef={g:0,age:3,p:1,pace:1,tim:2,tone:0,dia:1,ex:'',note:''};
+const voiceEn=v=>{v={...vDef,...v};return `${VO.g[v.g][1]==='cartoon creature'?'Cartoon creature':(VO.g[v.g][1][0].toUpperCase()+VO.g[v.g][1].slice(1))} voice, ${VO.age[v.age][1]}, ${VO.p[v.p][1]}, ${VO.tim[v.tim][1]} timbre, ${VO.tone[v.tone][1]}, ${VO.pace[v.pace][1]}, speaking ${VO.dia[v.dia][1]}${v.ex?', '+v.ex:''}.`};
+const voiceBn=v=>{v={...vDef,...v};return `${VO.age[v.age][0]} ${VO.g[v.g][0]}, গলা ${VO.p[v.p][0]} ও ${VO.tim[v.tim][0]}, ${VO.tone[v.tone][0]} ভঙ্গি, ${VO.pace[v.pace][0]} গতি, ${VO.dia[v.dia][0]}${v.note?'। '+v.note:''}`};
+const voiceForm=c=>{const v={...vDef,...(c.voice||{})};return `<div class="lb"><label>কণ্ঠ প্রোফাইল</label><div class="g3">${Object.keys(VLAB).map(k=>`<div><label for="v_${k}">${VLAB[k]}</label><select id="v_${k}" data-v="${k}">${VO[k].map((o,i)=>`<option value="${i}" ${i==v[k]?'selected':''}>${esc(o[0])}</option>`).join('')}</select></div>`).join('')}</div>
+ <div class="g2"><div><label for="v_ex">বিশেষত্ব (English)</label><input id="v_ex" data-v="ex" value="${esc(v.ex)}" placeholder="e.g. ends with a wheezy chuckle"></div><div><label for="v_note">ভয়েস দেওয়ার নির্দেশ (বাংলা)</label><input id="v_note" data-v="note" value="${esc(v.note)}"></div></div>
+ <p id="vEn" class="muted" style="margin:10px 0 4px">${esc(voiceEn(v))}</p><p id="vBn" style="margin:0">${esc(voiceBn(v))}</p>
+ <div class="row"><button class="btn g s" id="vCpEn">English কপি</button><button class="btn g s" id="vCpBn">বাংলা নির্দেশ কপি</button></div></div>`};
+const readVoice=()=>{const v={};document.querySelectorAll('[data-v]').forEach(el=>v[el.dataset.v]=el.tagName==='SELECT'?+el.value:el.value.trim());return v};
 
 /* ---------- boot ---------- */
 const getJSON=async p=>{const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw new Error(p);return r.json()};

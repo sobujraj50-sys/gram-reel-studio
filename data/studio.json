@@ -55,6 +55,12 @@
    "bn": "কথা বলবে না (ভয়েস পরে CapCut-এ)",
    "en": "Characters do not speak; mouths stay mostly closed (voice added later).",
    "on": true
+  },
+  {
+   "id": "r10",
+   "bn": "শুরু-শেষ ছবির পেছন ও ক্যামেরা এক (দৃশ্য বদলাবে না)",
+   "en": "The camera never cuts and the background never changes; every building, tree and fence stays exactly in place for the whole clip.",
+   "on": true
   }
  ],
  "eps": [

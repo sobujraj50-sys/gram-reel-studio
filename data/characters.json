@@ -10,7 +10,18 @@
   "tag": "#গামছাকাকা",
   "persona": "ভুলোমনা কিন্তু মায়াবী, সবকিছুতে হাসেন, গল্প বলতে ভালোবাসেন",
   "phrase": "হে হে… বুঝলা?",
-  "img": "img/c01.jpg"
+  "img": "img/c01.jpg",
+  "voice": {
+   "g": 0,
+   "age": 5,
+   "p": 0,
+   "pace": 0,
+   "tim": 0,
+   "tone": 0,
+   "dia": 1,
+   "ex": "ends sentences with a wheezy little chuckle",
+   "note": "বাক্যের শেষে \"হে হে\" করে হাসেন"
+  }
  },
  {
   "id": "c02",
@@ -23,7 +34,18 @@
   "tag": "#কাজল",
   "persona": "দুষ্টু, সাহসী, সবকিছুতে সবার আগে",
   "phrase": "চল, দেখি কী হয়!",
-  "img": "img/c02.jpg"
+  "img": "img/c02.jpg",
+  "voice": {
+   "g": 0,
+   "age": 0,
+   "p": 2,
+   "pace": 2,
+   "tim": 2,
+   "tone": 5,
+   "dia": 1,
+   "ex": "cheeky, always in a hurry",
+   "note": ""
+  }
  },
  {
   "id": "c03",
@@ -36,7 +58,18 @@
   "tag": "#শাপলা",
   "persona": "বুদ্ধিমতী, শান্ত, কাজলের দুষ্টুমি সামলায়",
   "phrase": "আগে ভেবে দেখ!",
-  "img": "img/c03.jpg"
+  "img": "img/c03.jpg",
+  "voice": {
+   "g": 1,
+   "age": 0,
+   "p": 1,
+   "pace": 1,
+   "tim": 2,
+   "tone": 1,
+   "dia": 0,
+   "ex": "calm and sensible",
+   "note": ""
+  }
  },
  {
   "id": "c04",
@@ -49,7 +82,18 @@
   "tag": "#পিঠানানি",
   "persona": "স্নেহময়ী, সবাইকে খাওয়াতে ভালোবাসেন",
   "phrase": "আয়, গরম গরম খা!",
-  "img": "img/c04.jpg"
+  "img": "img/c04.jpg",
+  "voice": {
+   "g": 1,
+   "age": 5,
+   "p": 1,
+   "pace": 0,
+   "tim": 4,
+   "tone": 1,
+   "dia": 1,
+   "ex": "drawn-out, loving words",
+   "note": "আদর করে টেনে টেনে বলেন"
+  }
  },
  {
   "id": "c05",
@@ -62,7 +106,18 @@
   "tag": "#টংচা",
   "persona": "আড্ডাবাজ, গ্রামের সব খবর রাখেন",
   "phrase": "চা হবে নাকি?",
-  "img": "img/c05.jpg"
+  "img": "img/c05.jpg",
+  "voice": {
+   "g": 0,
+   "age": 3,
+   "p": 1,
+   "pace": 2,
+   "tim": 1,
+   "tone": 0,
+   "dia": 1,
+   "ex": "chatty, laughs often",
+   "note": "সব কথায় \"চা হবে নাকি?\""
+  }
  },
  {
   "id": "c06",
@@ -75,7 +130,18 @@
   "tag": "#মাঝিমামা",
   "persona": "শান্ত, কম কথা বলেন, নদীকে ভালোবাসেন",
   "phrase": "ধীরে চলো, নদী জানে।",
-  "img": "img/c06.jpg"
+  "img": "img/c06.jpg",
+  "voice": {
+   "g": 0,
+   "age": 4,
+   "p": 0,
+   "pace": 0,
+   "tim": 1,
+   "tone": 4,
+   "dia": 1,
+   "ex": "few words, calm",
+   "note": ""
+  }
  },
  {
   "id": "c07",
@@ -88,7 +154,18 @@
   "tag": "#মাস্টারস্যার",
   "persona": "কড়া কিন্তু মায়াবী, সুযোগ পেলেই উপদেশ",
   "phrase": "পড়া হয়েছে?",
-  "img": "img/c07.jpg"
+  "img": "img/c07.jpg",
+  "voice": {
+   "g": 0,
+   "age": 4,
+   "p": 1,
+   "pace": 0,
+   "tim": 3,
+   "tone": 2,
+   "dia": 0,
+   "ex": "precise, teacher-like",
+   "note": "প্রতিটা শব্দ আলাদা করে উচ্চারণ"
+  }
  },
  {
   "id": "c08",
@@ -101,7 +178,18 @@
   "tag": "#ভ্যানওয়ালারফিক",
   "persona": "হাসিখুশি, সব সময় তাড়ায়",
   "phrase": "উঠেন উঠেন, যাইতেছি!",
-  "img": "img/c08.jpg"
+  "img": "img/c08.jpg",
+  "voice": {
+   "g": 0,
+   "age": 2,
+   "p": 1,
+   "pace": 2,
+   "tim": 2,
+   "tone": 3,
+   "dia": 1,
+   "ex": "shouts cheerfully",
+   "note": ""
+  }
  },
  {
   "id": "c09",
@@ -114,7 +202,18 @@
   "tag": "#মালতী",
   "persona": "কাজে মগ্ন, শিল্পী মন",
   "phrase": "মাটি কথা কয়, শুনতে জানতে হয়।",
-  "img": "img/c09.jpg"
+  "img": "img/c09.jpg",
+  "voice": {
+   "g": 1,
+   "age": 2,
+   "p": 1,
+   "pace": 1,
+   "tim": 2,
+   "tone": 1,
+   "dia": 1,
+   "ex": "soft and patient",
+   "note": ""
+  }
  },
  {
   "id": "c10",
@@ -127,7 +226,18 @@
   "tag": "#বাউলভাই",
   "persona": "উদাস, গানে গানে কথা বলেন",
   "phrase": "মন রে…",
-  "img": "img/c10.jpg"
+  "img": "img/c10.jpg",
+  "voice": {
+   "g": 0,
+   "age": 3,
+   "p": 0,
+   "pace": 0,
+   "tim": 1,
+   "tone": 4,
+   "dia": 1,
+   "ex": "half-singing while talking",
+   "note": "কথার মাঝে সুর টানে"
+  }
  },
  {
   "id": "c11",
@@ -140,7 +250,18 @@
   "tag": "#জিলাপিমামা",
   "persona": "রসিক, নিজের জিলাপির গর্বে ফুলে থাকেন",
   "phrase": "এমন জিলাপি দেশে নাই!",
-  "img": "img/c11.jpg"
+  "img": "img/c11.jpg",
+  "voice": {
+   "g": 0,
+   "age": 3,
+   "p": 0,
+   "pace": 1,
+   "tim": 1,
+   "tone": 0,
+   "dia": 1,
+   "ex": "proud boasting tone",
+   "note": "গর্ব করে বড় বড় কথা"
+  }
  },
  {
   "id": "c12",
@@ -153,7 +274,18 @@
   "tag": "#তাঁতীআপা",
   "persona": "ধৈর্যশীল, রুচিশীল",
   "phrase": "সুতো গুনে গুনে বুনি।",
-  "img": "img/c12.jpg"
+  "img": "img/c12.jpg",
+  "voice": {
+   "g": 1,
+   "age": 3,
+   "p": 1,
+   "pace": 0,
+   "tim": 2,
+   "tone": 1,
+   "dia": 0,
+   "ex": "gentle and refined",
+   "note": ""
+  }
  },
  {
   "id": "c13",
@@ -166,7 +298,18 @@
   "tag": "#চিঠিওয়ালাদাদু",
   "persona": "নস্টালজিক, সবার খবর আনেন",
   "phrase": "চিঠি আছে গো!",
-  "img": "img/c13.jpg"
+  "img": "img/c13.jpg",
+  "voice": {
+   "g": 0,
+   "age": 5,
+   "p": 1,
+   "pace": 0,
+   "tim": 4,
+   "tone": 1,
+   "dia": 0,
+   "ex": "nostalgic, slightly shaky",
+   "note": ""
+  }
  },
  {
   "id": "c14",
@@ -179,7 +322,18 @@
   "tag": "#ফুটবলরনি",
   "persona": "ফুটবল পাগল, সব সময় উত্তেজিত",
   "phrase": "গোওওল!",
-  "img": "img/c14.jpg"
+  "img": "img/c14.jpg",
+  "voice": {
+   "g": 0,
+   "age": 1,
+   "p": 2,
+   "pace": 2,
+   "tim": 2,
+   "tone": 3,
+   "dia": 1,
+   "ex": "breathless with excitement",
+   "note": "\"গোওওল!\" চিৎকার"
+  }
  },
  {
   "id": "c15",
@@ -192,7 +346,18 @@
   "tag": "#টুনটুনি",
   "persona": "আদুরে, কৌতূহলী, সবার পিছে পিছে",
   "phrase": "আমিও যাব!",
-  "img": "img/c15.jpg"
+  "img": "img/c15.jpg",
+  "voice": {
+   "g": 1,
+   "age": 0,
+   "p": 2,
+   "pace": 1,
+   "tim": 2,
+   "tone": 0,
+   "dia": 0,
+   "ex": "tiny, cute voice",
+   "note": "আধো আধো বুলি"
+  }
  },
  {
   "id": "c16",
@@ -205,7 +370,18 @@
   "tag": "#পাঁঠাভাই",
   "persona": "চালাক কিন্তু অলস",
   "phrase": "ম্যা-আ…",
-  "img": "img/c16.jpg"
+  "img": "img/c16.jpg",
+  "voice": {
+   "g": 2,
+   "age": 3,
+   "p": 0,
+   "pace": 0,
+   "tim": 3,
+   "tone": 0,
+   "dia": 1,
+   "ex": "lazy, stretched words",
+   "note": "মাঝে মাঝে \"ম্যা-আ\" টেনে"
+  }
  },
  {
   "id": "c17",
@@ -218,7 +394,18 @@
   "tag": "#ময়না",
   "persona": "নকলবাজ, সবার কথা ফাঁস করে দেয়",
   "phrase": "(অন্যের কথা নকল করে)",
-  "img": "img/c17.jpg"
+  "img": "img/c17.jpg",
+  "voice": {
+   "g": 2,
+   "age": 2,
+   "p": 2,
+   "pace": 2,
+   "tim": 3,
+   "tone": 5,
+   "dia": 0,
+   "ex": "copies other voices",
+   "note": "অন্যের গলা নকল করে"
+  }
  },
  {
   "id": "c18",
@@ -231,7 +418,18 @@
   "tag": "#হাঁসদলনেতা",
   "persona": "নিয়মের পাগল, দলনেতা",
   "phrase": "লাইনে দাঁড়াও!",
-  "img": "img/c18.jpg"
+  "img": "img/c18.jpg",
+  "voice": {
+   "g": 2,
+   "age": 3,
+   "p": 2,
+   "pace": 2,
+   "tim": 3,
+   "tone": 2,
+   "dia": 0,
+   "ex": "bossy, whistle-like squawk",
+   "note": "বাঁশির মতো \"প্যাঁক\""
+  }
  },
  {
   "id": "c19",
@@ -244,6 +442,17 @@
   "tag": "#মাছচোরবিড়াল",
   "persona": "চোর কিন্তু মিষ্টি",
   "phrase": "ম্যাও… আমি কিছু করি নাই!",
-  "img": "img/c19.jpg"
+  "img": "img/c19.jpg",
+  "voice": {
+   "g": 2,
+   "age": 2,
+   "p": 1,
+   "pace": 1,
+   "tim": 4,
+   "tone": 5,
+   "dia": 0,
+   "ex": "sly and purring",
+   "note": "\"ম্যাও\" দিয়ে শুরু করে"
+  }
  }
 ]

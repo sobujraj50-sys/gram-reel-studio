@@ -1,6 +1,6 @@
 // গ্রাম রিল স্টুডিও v2 — অফলাইন ক্যাশ
 // পেজ ও data/*.json: আগে নেটওয়ার্ক (নতুন ডেটা), না পেলে ক্যাশ। ছবি: আগে ক্যাশ।
-const CACHE = 'grs-v2';
+const CACHE = 'grs-v3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './data/characters.json', './data/studio.json', './data/ideas.json'];
 
