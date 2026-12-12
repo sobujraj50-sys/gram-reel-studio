@@ -165,8 +165,8 @@
   {
    "id": "e3",
    "no": 3,
-   "title": "এক টুকরো রোদ",
-   "titleEn": "A Patch of Sunshine",
+   "title": "গামছা কাকার কাঁপাকাঁপি শীত",
+   "titleEn": "Gamchha Kaka's Shivering Winter Morning",
    "chars": [
     "c01"
    ],
@@ -203,12 +203,84 @@
     }
    ],
    "cap": {
-    "hook": "শীতে কাঁপছেন গামছা কাকা…\nএক টুকরো রোদ ধরতে গিয়ে কী কাণ্ড!",
-    "q": "শীতের সকালে রোদ পোহানো কার কার প্রিয়? কমেন্টে জানান",
+    "hook": "শীতের সকালে গামছা কাকার কী হলো সরিষা ক্ষেতে? 🥶",
+    "q": "আপনার এলাকায় শীতের সকালে সবচেয়ে বেশি কী খেতে মন চায়? কমেন্টে জানান!",
     "tags": "#গামছাকাকা #শীতেররোদ #গ্রামবাংলা #বাংলাদেশ",
-    "hookEn": "Gamchha Kaka is freezing…\nand the one patch of sunshine keeps running away!",
-    "qEn": "Who else loves soaking up the winter sun? 👇",
+    "hookEn": "What happened to Gamchha Kaka in the freezing mustard field? 🥶",
+    "qEn": "What's your favorite thing to eat on a cold winter morning? Let us know in the comments!",
     "tagsEn": "#GamchhaKaka #WinterSun #Bangladesh #AnimatedShorts"
+   },
+   "sb": {
+    "story": "Create one 9:16 vertical image.\n\nCHARACTERS (locked — match the reference images exactly):\n- @GamchhaKaka: elderly Bangladeshi village man; oversized head, very thin body; big bulging brown eyes, large nose, one ear clearly bigger than the other; huge drooping white moustache, pointed white goatee, wispy white hair at the sides; one tooth missing in his smile; red-and-white check gamchha tied as a turban with the knot standing up like a flag; teal-green long panjabi; green lungi with yellow border; bamboo walking stick; oversized bare feet.\n\nACTION: shivering from cold\nEXPRESSION: shivering from cold, arms crossed\nSETTING: a blooming yellow mustard field\nTIME & LIGHT: early winter morning, thick fog, soft cold blue light\nFRAMING: static medium shot, eye level.\n\nSTYLE: stylized 3D cartoon character, big head, thin long body, oversized expressive eyes, large nose and ears, exaggerated facial expression, soft clay-like textures, warm cinematic light, rural Bangladesh.\nRULES: Keep every character identical to the reference — same face, head size, hair, clothes colours and props. Do not add or remove characters. No birds.\n- Every handheld object keeps the exact same size and shape in every frame.\n- Handheld objects stay at chest level and never touch or pass through the face or moustache.\n- Hands always have exactly five fingers, never merging with objects.\n- Bare feet keep five separate toes; stool legs and walking stick stay in place.\n- Background stays completely static, no flicker or shimmering.\n- Teeth, eyes and face stay identical to the reference; eyes never cross.\n- Characters do not speak; mouths stay mostly closed (voice added later).\n- The camera never cuts and the background never changes; every building, tree and fence stays exactly in place for the whole clip.\nAVOID: text, captions, logos, watermarks, extra fingers, extra limbs, deformed hands, duplicate characters, morphing objects, flicker.",
+    "loc": 0,
+    "time": 0,
+    "snd": 0,
+    "locT": "A vast blooming yellow mustard field in a rural Bangladeshi village, shrouded in thick early morning winter fog with banana trees and bamboo groves visible faintly in the misty distance.",
+    "timeT": "Early winter morning, thick fog, soft cold blue natural light filtering through the yellow mustard blossoms",
+    "sndT": "Cold shivering teeth chattering, rustling dry leaves, distant crowing rooster in the morning mist",
+    "dur": 10,
+    "panels": [
+     {
+      "a": "Gamchha Kaka stands in the yellow mustard field, shivering violently from the cold with arms crossed tightly over his teal panjabi, clutching his bamboo walking stick in his hand at waist level, his huge drooping white moustache trembling.",
+      "bn": "সকালের ঘন কুয়াশায় সরিষা ক্ষেতে দাঁড়িয়ে গামছা কাকা শীতে কাঁপছেন, দুই হাত বুকের কাছে জড়িয়ে ধরে বাঁশের লাঠি ধরে আছেন আর গোঁফ কাঁপছে।",
+      "shot": 2,
+      "ang": 0,
+      "move": 0,
+      "d": "উরে বাবারে বাঃ! কী কনকনে শীত রে!",
+      "ch": "",
+      "cut": false
+     },
+     {
+      "a": "Gamchha Kaka tries to warm himself by tightly wrapping his red-and-white check gamchha knot tighter while tucking his chin down, leaning slightly onto his bamboo stick at waist level as fog rolls thicker through the yellow blossoms.",
+      "bn": "গামছা কাকা নিজের গায়ের গামছাটা আরও জোরে জড়িয়ে ধরে কাঁপতে কাঁপতে লাঠিতে ভর দিয়ে একটু কুঁকড়ে যাচ্ছেন।",
+      "shot": 2,
+      "ang": 0,
+      "move": 0,
+      "d": "আজ মনে হচ্ছে জমে বরফ হয়ে যাবো!",
+      "ch": "Gamchha Kaka hunches deeper and pulls his arms closer, leaning slightly onto his bamboo walking stick while exhaling frosty air",
+      "cut": false
+     },
+     {
+      "a": "Gamchha Kaka rubs his upper arms vigorously with crossed hands while keeping his bamboo stick held at waist level, shivering with wide cold eyes and teeth slightly visible in a shivering grin.",
+      "bn": "গামছা কাকা দুই হাত দিয়ে নিজের দুই বাহু ঘষছেন আর শীতে থরথর করে কাঁপছেন, চোখে-মুখে তীব্র শীতের ভঙ্গি।",
+      "shot": 2,
+      "ang": 0,
+      "move": 0,
+      "d": "একটু রোদের দেখা কি মিলবে না আজ?",
+      "ch": "Gamchha Kaka is now vigorously rubbing his arms with his hands while still holding the bamboo walking stick low",
+      "cut": false
+     },
+     {
+      "a": "Gamchha Kaka spots something on the ground ahead in the mustard field and leans forward curiously, pointing his bamboo stick slightly downward toward the mustard plants.",
+      "bn": "হঠাৎ গামছা কাকা সরিষা ক্ষেতের মাটিতে কিছু একটা দেখে একটু ঝুঁকে পড়লেন এবং লাঠি দিয়ে নিচের দিকে তাকালেন।",
+      "shot": 2,
+      "ang": 0,
+      "move": 0,
+      "d": "আরে, ওইটা কী দেখা যায় ওদিকে?",
+      "ch": "Gamchha Kaka shifts from shivering to a curious posture, leaning forward and pointing down with his stick",
+      "cut": true
+     },
+     {
+      "a": "Gamchha Kaka bends closer to investigate, only to discover a tiny frozen clay pot/tea cup on the ground, leaning on his bamboo walking stick with an exaggerated quizzical, squinting expression.",
+      "bn": "গামছা কাকা আরও একটু ঝুঁকে মাটিতে পড়ে থাকা একটা ছোট্ট মাটির ভাঁড় ভালো করে দেখার চেষ্টা করছেন, চোখে চরম বিস্ময়।",
+      "shot": 2,
+      "ang": 0,
+      "move": 0,
+      "d": "এ দেখি চা খাওয়ার মাটির ভাঁড়! কিন্তু চা কোথায়?",
+      "ch": "Gamchha Kaka bends lower and peers closely at a small empty clay tea cup resting among the mustard stems",
+      "cut": false
+     },
+     {
+      "a": "Gamchha Kaka looks straight at the viewer with a funny, disappointed grin, pointing with one thumb backward toward his empty tea cup on the ground while still clutching his bamboo stick, realizing he came all the way out into the freezing field for nothing.",
+      "bn": "গামছা কাকা দর্শকের দিকে তাকিয়ে হতাশ হয়ে হেসে নিজের মাথা চুলকাচ্ছেন, খালি মাটির ভাঁড়ের দিকে ইশারা করে আফসোস করছেন।",
+      "shot": 2,
+      "ang": 0,
+      "move": 0,
+      "d": "চা-ওয়ালা তো এখনো আসেইনি! শীতে মিছামিছিই বাইরে এলাম!",
+      "ch": "Gamchha Kaka turns his head to look directly at the viewer with an amused, goofy face of self-realization, gesturing at the empty pot on the ground",
+      "cut": false
+     }
+    ]
    }
   }
  ]
