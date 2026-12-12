@@ -263,6 +263,17 @@ dialog::backdrop{background:rgba(5,20,18,.6)}
         <div class="row"><button class="btn y" id="gApply">৩. উত্তর বসান</button></div>
         <p class="muted">Gemini-তে কপি করা লেখা পেস্ট করুন। উত্তরে যে লেখা আসবে (```json দিয়ে শুরু হলেও সমস্যা নেই) পুরোটা কপি করে এখানে দিন।</p>
       </div>
+      <div class="card" style="grid-column:1/-1"><h3 style="font-size:18px">শুরু ও শেষের ফ্রেম — সরাসরি (এক ক্লিপ)</h3>
+        <p class="muted" style="margin:4px 0 0">স্টোরিবোর্ড ছাড়াই একটা দৃশ্য থেকে শুরুর ছবি, শেষের ছবি আর ভিডিওর prompt। বাংলায় লিখলেও চলবে; English-এ লিখলে Flow আরও ভালো বোঝে। ক্যারেক্টার, জায়গা, আলো আর দৈর্ঘ্য ধাপ ২ ও "পর্ব" থেকে আসবে।</p>
+        <div class="g3">
+          <div><label for="fsS">শুরুতে কী দেখা যাবে?</label><textarea id="fsS" rows="3" placeholder="e.g. Kaka sits on a stool on the left, shivering, arms crossed; a patch of sunlight on the ground to his right"></textarea></div>
+          <div><label for="fsM">মাঝে কী ঘটবে?</label><textarea id="fsM" rows="3" placeholder="e.g. he notices the sunlight, stands up and drags his stool toward it"></textarea></div>
+          <div><label for="fsE">শেষে কী দেখা যাবে?</label><textarea id="fsE" rows="3" placeholder="e.g. he sits again on the right, but the sunlight has slid further away; surprised, annoyed face"></textarea></div>
+        </div>
+        <div class="row"><button class="btn" id="fsMake">prompt বানাও</button><button class="btn g" id="fsGem">Gemini দিয়ে English করুন (কপি)</button><button class="btn g" id="fsPack">স্টোরিবোর্ডের প্যানেল হিসেবে বসাও</button></div>
+        <div id="fsAnsBox" hidden><label for="fsAns">Gemini-র উত্তর পেস্ট করুন</label><textarea id="fsAns" rows="3" placeholder='{"start": "...", "middle": "...", "end": "..."}'></textarea><div class="row"><button class="btn y" id="fsApply">উত্তর বসান</button></div></div>
+        <div id="fsOut"></div>
+      </div>
     </div>
   </div>
 
@@ -794,7 +805,7 @@ const renderSB=()=>{const list=ST.eps.slice().sort((a,b)=>a.no-b.no);if(!sbSel||
  const sb=sbOf(ep);
  $('#fChars').innerHTML=ep.chars.map(id=>byId(id)).filter(Boolean).map(c=>`<span class="chip" aria-pressed="true" style="font-size:14px">${esc(c.bn)}</span>`).join('')||'<span class="muted">পর্বে ক্যারেক্টার নেই</span>';
  ['loc','time','snd'].forEach(k=>{const K=k[0].toUpperCase()+k.slice(1);$('#s'+K).value=sb[k];$('#s'+K+'T').value=sb[k+'T']||''});$('#sDur').value=String(sb.dur||10);
- $('#gStory').value=sb.story||'';
+ $('#gStory').value=sb.story||'';const fs=sb.fs||{};$('#fsS').value=fs.s||'';$('#fsM').value=fs.m||'';$('#fsE').value=fs.e||'';$('#fsOut').innerHTML='';
  renderPanels();renderOut()};
 const renderPanels=()=>{const ep=sbEp();if(!ep)return;const ps=sbOf(ep).panels,G=groups(ps);
  $('#pInfo').textContent=ps.length?`${bnI(ps.length)}টা প্যানেল · ${bnI(G.length)}টা ক্লিপ`:'';
@@ -883,6 +894,30 @@ $('#gApply').onclick=()=>{const ep=sbEp();if(!ep)return;let raw=$('#gAns').value
   ep.cap=ep.cap||{};if(j.hook)ep.cap.hook=j.hook;if(j.hookEn)ep.cap.hookEn=j.hookEn;if(j.question)ep.cap.q=j.question;if(j.questionEn)ep.cap.qEn=j.questionEn;
   $('#gAns').value='';dirty();renderSB();toast(`${bnI(sb.panels.length)}টা প্যানেল বসানো হয়েছে, ক্যাপশনও তৈরি`)};
  sbOf(ep).panels.length?ask('এই পর্বের আগের প্যানেলগুলো বদলে যাবে। চালিয়ে যাবেন?',go):go()};
+
+
+/* direct start/end frames */
+const fsVals=()=>({s:$('#fsS').value.trim(),m:$('#fsM').value.trim(),e:$('#fsE').value.trim()});
+const fsSave=()=>{const ep=sbEp();if(!ep)return;sbOf(ep).fs=fsVals();dirty()};
+const fsPanels=v=>{const txt=t=>/[ঀ-৿]/.test(t)?{bn:t}:{a:t};return [newPanel({...txt(v.s),shot:1,ang:0,move:0}),newPanel({...txt(v.m),shot:1,ang:0,move:1}),newPanel({...txt(v.e),shot:1,ang:0,move:1})]};
+const fsRender=()=>{const ep=sbEp();if(!ep){toast('আগে পর্ব বাছুন');return}const v=fsVals();if(!v.s||!v.e){toast('শুরু আর শেষের ঘর দুটো পূরণ করুন');return}if(!v.m)v.m='a smooth natural movement from the start to the end';
+ const fake={chars:ep.chars,sb:{...sbOf(ep),panels:fsPanels(v)}},P=packFor(fake,[0,1,2],0,[[0,1,2]]);
+ $('#fsOut').innerHTML=`<div class="pack" style="margin-top:14px"><h4>এক ক্লিপের ফ্রেম প্যাক · ${bnI(P.D)} সেকেন্ড</h4>${card('ক. শুরুর ছবি — Gemini/Nano Banana, মাপ 9:16 (আগে Lock Sheet আপলোড)',P.start)}${card('খ. শেষের ছবি — একই চ্যাটে, শুরুর ছবি + Lock Sheet আপলোড করে',P.end)}${card(`গ. ভিডিও — Flow → Frames to Video, 9:16, ${bnI(P.D)} সেকেন্ড`,P.video)}<div class="note">Flow → Frames to Video → শুরুতে ছবি ক, শেষে ছবি খ → 9:16 → ${bnI(P.D)} সেকেন্ড → prompt গ। ভিডিওর আগে ক আর খ পাশাপাশি রেখে দেখুন পেছনের দৃশ্য আর ক্যামেরা এক কিনা।</div></div>`;
+ fsSave()};
+$('#fsMake').onclick=fsRender;
+['fsS','fsM','fsE'].forEach(id=>$('#'+id).oninput=e=>{clearTimeout(e.target._d);e.target._d=setTimeout(fsSave,500)});
+$('#fsOut').addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b)copy(b.closest('.pr').querySelector('textarea').value,'Prompt কপি হয়েছে')});
+$('#fsPack').onclick=()=>{const ep=sbEp();if(!ep)return;const v=fsVals();if(!v.s||!v.e){toast('শুরু আর শেষের ঘর দুটো পূরণ করুন');return}if(!v.m)v.m='a smooth natural movement from the start to the end';
+ const go=()=>{sbOf(ep).panels=fsPanels(v);fsSave();renderPanels();renderOut();toast('৩টা প্যানেল, ১টা ক্লিপ — ধাপ ৫-এ ফ্রেম প্যাক তৈরি')};sbOf(ep).panels.length?ask('এই পর্বের আগের প্যানেলগুলো বদলে যাবে। চালিয়ে যাবেন?',go):go()};
+$('#fsGem').onclick=()=>{const ep=sbEp();if(!ep)return;const v=fsVals();if(!v.s||!v.e){toast('শুরু আর শেষের ঘর দুটো পূরণ করুন');return}
+ const cs=ep.chars.map(byId).filter(Boolean).map(c=>`${c.en||c.bn} (${c.sig})`).join('; ');
+ copy(`Translate and sharpen this single video shot for an AI image/video model. Characters: ${cs}. Keep it to one location and one continuous camera shot; describe positions (left/right), poses, expressions and light clearly; no text, no steam from drinks, nothing brought to the face.
+START: ${v.s}
+MIDDLE: ${v.m||'(natural movement)'}
+END: ${v.e}
+Reply with ONLY this JSON: {"start": "one or two English sentences", "middle": "one or two English sentences", "end": "one or two English sentences"}`,'কপি হয়েছে — Gemini-তে পেস্ট করুন');$('#fsAnsBox').hidden=false};
+$('#fsApply').onclick=()=>{const raw=$('#fsAns').value.trim(),m=raw.match(/\{[\s\S]*\}/);let j;try{j=JSON.parse(m?m[0]:raw)}catch(e){toast('উত্তরটা পড়া যায়নি — পুরো উত্তর কপি করে দিন');return}
+ if(j.start)$('#fsS').value=j.start;if(j.middle)$('#fsM').value=j.middle;if(j.end)$('#fsE').value=j.end;$('#fsAns').value='';$('#fsAnsBox').hidden=true;fsRender();toast('English বসানো হয়েছে, prompt তৈরি')};
 
 /* splitter */
 let cImg=null,cParts=[];
